@@ -80,7 +80,7 @@ const LB=[...labels.children];
 let FOCUS=null;const card=document.getElementById('pvCard');
 const LNG=()=>document.documentElement.lang||'en';
 const storyOf=t=>{const l=LNG();if(l==='en'||typeof STORY_T==='undefined'||!STORY_T[t.n])return t.story;return STORY_T[t.n][l==='he'?0:1]||t.story};
-function showCard(j){const t=STOPS[j].t;card.hidden=false;card.innerHTML=`<button class="x" aria-label="${SH.T('Close')}">&#215;</button><h3>${t.n}. ${SH.name(t)}</h3><p>${storyOf(t)}</p><a class="btn alt" href="#sign-${t.n}">${SH.T('Read the full sign')}</a>`;
+function showCard(j){const t=STOPS[j].t;card.hidden=false;card.innerHTML=`<button class="x" aria-label="${SH.T('Close')}">&#215;</button><h3>${t.n}. ${SH.name(t)}</h3><p>${storyOf(t)}</p><a class="fsl" href="#sign-${t.n}">${SH.T('Read the full sign')}</a>`;
  card.querySelector('.x').onclick=()=>{card.hidden=true;FOCUS=null;follow=true;LB.forEach(b=>b.classList.remove('on'));need=true};LB.forEach((b,k)=>b.classList.toggle('on',k===j))}
 LB.forEach((b,j)=>b.addEventListener('click',()=>{FOCUS={t:STOPS[j].v.clone(),r:3.2,pol:.72,az:sph.theta};follow=true;showCard(j);need=true}));
 
