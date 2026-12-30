@@ -206,6 +206,33 @@ header.sh{position:relative}
 .sh h1,.sh .r{font-size:48px!important;font-weight:700!important;line-height:1.2!important}
 @media(max-width:860px){.sh h1,.sh .r{font-size:32px!important}.sh .w{padding-inline:56px!important}}
 </style>
+<style>
+/* loops: split screen */
+#loops{padding:0!important}
+.lsplit{display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - var(--hh,72px))}
+.lmap{position:relative;overflow:hidden;background:var(--blue)}
+.lmap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lside{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:48px 0 0}
+.lside h2{padding:0 48px;margin-bottom:24px}
+.lside .lacc{margin:0}
+.lside .lbh{padding:0 48px}
+.lside .ltx{padding:16px 48px 24px!important;gap:12px}
+.lside .ltx p{font-size:16px}
+.lside .chips a{min-height:28px;font-size:14px;padding:0 12px}
+.lside .lbh{min-height:72px}
+@media(max-width:860px){.lsplit{grid-template-columns:1fr;height:auto}.lmap{aspect-ratio:4/3}.lside{overflow:visible;padding-top:32px}.lside h2,.lside .lbh,.lside .ltx{padding-inline:16px!important}}
+/* logos one row, centred */
+.logos{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;align-items:center;gap:48px!important}
+.logos img{height:40px!important;max-width:120px!important}
+@media(max-width:860px){.logos{gap:12px!important}.logos img{height:22px!important;max-width:44px!important}}
+/* timeline: semibold titles, trail numbers below the line */
+@font-face{font-family:Ratzif;font-weight:600;src:url(fonts/ratzif-medium.woff2) format("woff2")}
+.htl .yr,.htl .tn span,.htl .sl span,.htl .ev span:first-child{font-weight:600}
+.htl.trail li>i{order:0}
+.htl.trail li>.yr{order:1}
+.htl.trail li>.ev{order:2}
+.htl.trail .yr.tn{justify-content:flex-start!important;height:auto!important;min-height:0!important}
+</style>
 </head>
 <body>
 
@@ -388,11 +415,10 @@ html[lang=ar] body{font-family:Ratzif,sans-serif}
 .chips a{display:inline-flex;align-items:center;min-height:32px;padding:0 16px;border-radius:16px;background:var(--blue);text-decoration:none}
 @media(max-width:860px){.loops .a,.loops .b{grid-column:1/-1}}
 </style>
-<section class="sec loops" id="loops"><div class="w">
-<h2>Selected routes</h2>
-</div>
-<ol class="lacc" id="lsel"></ol>
-</section>
+<section class="sec loops" id="loops"><div class="lsplit">
+<div class="lmap" id="lmap"></div>
+<div class="lside"><h2>Selected routes</h2><ol class="lacc" id="lsel"></ol></div>
+</div></section>
 
 <style>
 .info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px var(--g)}
@@ -820,19 +846,28 @@ const LOOPS=[
  pts:[[31.7744,35.2223],[31.7850,35.2125],[31.7952,35.1962],[31.7858,35.1780],[31.7691,35.1271],[31.7685,35.1622],[31.7744,35.2223]],
  about:'Out through the market to the villages of 1948: Lifta, Deir Yassin and Sataf, with its terraces and springs, then Ein Kerem, before the long way back into the city.',
  hard:'The hardest loop: forest trails, steep terraces at Sataf and the biggest climbs on the route. Carry at least 2 litres of water.'}];
-let loop=-1;
+let loop=0,mapLoop=0;
 function loopSVG(L){const b=BASE[L.v],big=L.v==='all'?1.45:1.15;
 let h=`<polyline points="${LINE[L.v]}" fill="none" stroke="#fff" stroke-width="${3*big}" stroke-linejoin="round" stroke-linecap="round"/>`;
 h+=`<polyline points="${LOOPGEO[LOOPS.indexOf(L)].map(p=>XY(b,p[0],p[1]).map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#E64F18" stroke-width="${5*big}" stroke-linejoin="round" stroke-linecap="round"/>`;
 L.stops.forEach(n=>{const t=SIGNS[n-1],[x,y]=XY(b,t.lat,t.lon),r=13*big;h+=t.memorial?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="#22150D"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="#22150D"/>`;h+=`<text x="${x}" y="${y+5.5*big}" text-anchor="middle" font-size="${16*big}" fill="#F3E8DA" font-family="Ratzif,sans-serif">${n}</text>`});
 return h}
 const lT=i=>LANG==='en'?[LOOPS[i].name,LOOPS[i].start,LOOPS[i].lvl,LOOPS[i].time,LOOPS[i].about,LOOPS[i].hard]:LOOP_T[i][LANG];
+function loopMap(){const m=$('lmap');if(!m)return;const L=LOOPS[mapLoop],b=BASE[L.v];
+const P=LOOPGEO[mapLoop].map(p=>XY(b,p[0],p[1]));L.stops.forEach(n=>{const t=SIGNS[n-1];P.push(XY(b,t.lat,t.lon))});
+let x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1]));
+const pad=60;x0-=pad;x1+=pad;y0-=pad;y1+=pad;const W=m.clientWidth||640,H=m.clientHeight||480,ar=W/H;let w=x1-x0,h=y1-y0;
+if(w/h<ar){const nw=h*ar;x0-=(nw-w)/2;w=nw}else{const nh=w/ar;y0-=(nh-h)/2;h=nh}
+if(w>1280){const k=1280/w;w=1280;h*=k}if(h>822){const k=822/h;h=822;w*=k}
+x0=Math.max(0,Math.min(1280-w,x0));y0=Math.max(0,Math.min(822-h,y0));
+m.innerHTML=`<svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(lT(mapLoop)[0])}"><image href="${b.src}" x="0" y="0" width="1280" height="822" preserveAspectRatio="none"/>${loopSVG(L)}</svg>`}
 function drawLoops(){
 const COLS=['blue','green','white','brown','blue','green','white','brown'];
-$('lsel').innerHTML=LOOPS.map((L,i)=>{const o=i===loop,X=lT(i);return `<li class="lb c-${COLS[i%COLS.length]}${o?' open':''}"><button data-l="${i}" aria-expanded="${o}"><span class="w lbh"><span class="ln">${esc(X[0])}</span><span class="km">${L.km} ${F().km}</span><span class="pm" aria-hidden="true"></span></span></button>
-<div class="lp"><div class="lpi">${o?`<div class="frame"><img alt="" src="${BASE[L.v].src}"><svg viewBox="0 0 1280 822" role="img" aria-label="${esc(X[0])}">${loopSVG(L)}</svg></div>
-<div class="w ltx"><p class="ll">${esc(F().loopLine(L.km,X[1],X[2],X[3]))}</p><p>${esc(X[4])}</p><p>${esc(X[5])}</p><ul class="chips">${L.stops.map(n=>`<li><a href="#sign-${n}">${n}. ${esc(nmS(SIGNS[n-1]))}</a></li>`).join('')}</ul></div>`:''}</div></div></li>`}).join('');
-$('lsel').querySelectorAll('button[data-l]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.l;loop=loop===i?-1:i;drawLoops();if(loop>=0)setTimeout(()=>{const li=b.closest('li');const r=li.getBoundingClientRect(),hh=document.querySelector('.top').offsetHeight;if(r.top<hh||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-hh,behavior:'smooth'})},60)}));}
+$('lsel').innerHTML=LOOPS.map((L,i)=>{const o=i===loop,X=lT(i);return `<li class="lb c-${COLS[i%COLS.length]}${o?' open':''}"><button data-l="${i}" aria-expanded="${o}"><span class="lbh"><span class="ln">${esc(X[0])}</span><span class="km">${L.km} ${F().km}</span><span class="pm" aria-hidden="true"></span></span></button>
+<div class="lp"><div class="lpi"><div class="ltx"><p class="ll">${esc(F().loopLine(L.km,X[1],X[2],X[3]))}</p><p>${esc(X[4])}</p><ul class="chips">${L.stops.map(n=>`<li><a href="#sign-${n}">${n}. ${esc(nmS(SIGNS[n-1]))}</a></li>`).join('')}</ul></div></div></div></li>`}).join('');
+$('lsel').querySelectorAll('button[data-l]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.l;loop=loop===i?-1:i;if(loop>=0)mapLoop=loop;drawLoops()}));
+if(loop>=0)mapLoop=loop;loopMap()}
+addEventListener('resize',()=>{try{loopMap()}catch(e){}});
 /* partners */
 const PARTNERS=[
 ['Owner and hosts',['Tech2Peace','Jerusalem International YMCA','East Jerusalem YMCA']],
