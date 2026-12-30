@@ -247,6 +247,33 @@ header.sh{position:relative}
 .fsl{align-self:flex-end;margin-top:auto;color:var(--white);text-decoration:underline;text-underline-offset:4px;font-size:16px}
 .fsl:hover{color:var(--orange)}
 </style>
+<style>
+/* pages */
+body[data-page=home] #route,body[data-page=home] #loops,body[data-page=home] #timeline{display:none!important}
+body[data-page=routes] main>section:not(#route):not(#loops),body[data-page=timeline] main>section:not(#timeline){display:none!important}
+body[data-page=routes] #route>.edge,body[data-page=timeline] #timeline>.edge{display:none}
+body[data-page=routes] #route,body[data-page=timeline] #timeline{padding-top:48px!important}
+.top nav a.on{text-decoration:underline;text-underline-offset:6px}
+/* aerial */
+.sat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.frame,.zm{position:relative}
+.frame>svg:not(.sat),.zm>svg:not(.sat){position:absolute;inset:0;z-index:1}
+.frame:has(.sat)::after,.lmap::after{content:"Imagery: Esri, Maxar, Earthstar Geographics";position:absolute;right:6px;bottom:4px;font-size:10px;color:#fff;opacity:.85;z-index:2;pointer-events:none}
+/* comments */
+.cmts{margin:64px 0 32px;grid-column:1/-1}
+.cmts input[type=radio]{appearance:auto!important;-webkit-appearance:radio!important;width:16px!important;height:16px!important;opacity:1!important;position:static!important;margin:0;accent-color:var(--brown)}
+.cmts h2{margin-bottom:24px}
+.cmts form{display:grid;gap:12px;max-width:720px;margin-bottom:32px}
+.cmts .kind{display:flex;gap:24px}
+.cmts .kind label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.cmts input[type=text],.cmts textarea{font:inherit;font-size:16px;padding:12px;border:0;background:#fff;color:var(--brown);width:100%;box-sizing:border-box}
+.cmts textarea{min-height:96px;resize:vertical}
+.cmts ol{list-style:none;padding:0;margin:0;display:grid;gap:16px;max-width:720px}
+.cmts li{background:#fff;padding:16px}
+.cmts li .who{font-weight:600;margin-bottom:4px}
+.cmts li .who span{font-weight:400;margin-inline-start:8px}
+.cmts .note{font-size:14px}
+</style>
 </head>
 <body>
 
@@ -267,7 +294,7 @@ html[lang=ar] body{font-family:Ratzif,sans-serif}
 </style>
 <header class="top"><div class="w">
 <a class="lock" href="#home" aria-label="Shalem, home"><svg class="logo" viewBox="0 0 553.06 337.04" fill="currentColor" role="img" aria-label="שלם سليم Shalem"><path d="M7.1,325.49v-75.36c0-31.76,14.83-54.4,32.33-72.6,15.04-15.63,29.89-29.96,62.63-28.1,50.38,2.87,42.06,59.85,81.04,51.53,11.5-2.45-5,25.94-8.04,36.08-17.23,0-19.25-4.7-26.05-12.25-2.36-2.03-5.07-1.69-6.75,1.01-10.81,16.89-27.72,27.37-45.62,27.37s-32.44-9.13-41.56-24.33c-1.69-2.7-4.73-3.38-6.76-1.35-6.76,6.09-10.48,12.17-10.48,24.33v73.66c0,2.37-1.68,4.05-4.05,4.05H11.15c-2.36,0-4.05-1.69-4.05-4.05ZM73.67,206.21c6.76,10.14,16.21,15.88,25.68,15.88,10.48,0,20.61-6.42,27.37-18.25,1.35-2.03,1.01-4.39-.35-6.42-7.43-9.12-15.2-16.22-26.69-16.22-12.49,0-25.49,4.39-31.92,14.53-1.35,2.03,4.21,7.77,5.9,10.48Z"/><path d="M155.72,206.37c10.48,0,19.6-1.69,27.37-5.41,1.69-.67,2.36-11.07,2.36-12.42v-32.18c0-2.37,1.69-4.06,4.05-4.06h22.31c2.36,0,4.05,1.69,4.05,4.06v40.89c0,1.35.68,3.04,2.37,3.71,7.77,3.72,16.89,5.41,27.36,5.41,3.72,10.81,4.4,21.63,0,31.77-15.88,0-29.73-3.38-41.89-9.46-2.03-1.35-4.4-1.35-6.43-.34-13.86,8.02-14.23,11.67-36.01,6.76-4.39-10.47-9.94-18.25-5.55-28.73ZM180.39,247.25c8.79,0,14.2,5.41,14.2,14.53s-5.41,14.19-14.2,14.19-14.53-5.41-14.53-14.19,5.41-14.53,14.53-14.53ZM220.27,247.25c8.79,0,14.19,5.41,14.19,14.53s-5.4,14.19-14.19,14.19-14.53-5.41-14.53-14.19,5.4-14.53,14.53-14.53Z"/><path d="M280.02,84.77h-60.5c-2.37,0-4.06-1.69-4.06-4.05v-22.31c0-2.36,1.69-4.05,4.06-4.05h65.18"/><path d="M215.47,69.96V9.47c0-2.37,1.69-4.06,4.05-4.06h22.31c2.36,0,4.05,1.69,4.05,4.06v65.18"/><path d="M245.62,206.37c10.48,0,19.6-1.69,27.37-5.41,1.69-.67,2.36-2.36,2.36-3.71V58.39c0-2.37,1.69-4.05,4.05-4.05h22.31c2.36,0,4.05,1.69,4.05,4.05v138.86c0,1.35.68,3.04,2.37,3.71,7.76,3.72,16.89,5.41,27.36,5.41,3.72,10.81,4.4,21.63,0,31.77-15.88,0-29.73-3.38-41.89-9.46-2.03-1.35-4.4-1.35-6.43-.34-11.83,6.42-26.36,9.8-41.56,9.8-4.39-10.47-4.39-21.29,0-31.77Z"/><path d="M448.71,231.38c-2.36-1.35-5.07-1.01-7.09,0-8.79,4.73-19.93,7.43-31.76,7.43-13.19,0-25.35-2.7-35.48-8.11-2.37-1.35-5.08-1.01-7.11,0-8.79,4.73-19.93,7.43-31.76,7.43-3.72-10.14-4.05-20.95,0-31.77,7.44,0,13.52-.67,18.25-2.7,1.68-.68,2.36-2.03,2.69-3.38l8.12-93.22c.33-2.03,2.36-3.72,4.72-3.38l22.54,5.66c2.36.33,3.72,2.36,3.37,4.73l-7.33,85.19c-.33,2.03.35,3.38,2.03,4.05,5.75,2.37,12.17,3.72,19.94,3.72s13.17-.68,18.24-2.71c1.69-.67,2.37-2.03,2.71-3.38l8.11-44.27c.35-2.03,2.37-3.71,4.73-3.38l21.96,3.72c2.37.34,3.72,2.37,3.39,4.73l-6.76,38.18c-.33,2.03.33,3.38,2.03,4.06,5.75,2.36,12.16,3.71,19.93,3.71,19.27,0,30.41-10.81,30.41-29.06,0-8.45-.68-19.94-2.36-33.79-.35-2.7,1.35-4.39,3.72-4.73l21.96-2.37c2.03-.34,4.05,1.35,4.39,3.38,2.03,13.18,3.39,26.69,3.39,36.15,0,37.51-24.33,62.18-61.5,62.18-13.17,0-25.35-2.71-35.48-8.11Z"/></svg></a>
-<nav aria-label="Sections"><a href="#about">The project</a><a href="#route">The route</a><a href="#loops">Loops</a><a href="#timeline">Timeline</a><a href="#community">Community</a><a href="#partners">Partners</a></nav>
+<nav aria-label="Pages"><a href="#home" data-pg="home">The project</a><a href="#routes" data-pg="routes">Routes and signs</a><a href="#timeline" data-pg="timeline">Timeline</a><a href="#community" data-pg="home">Community</a></nav>
 <div class="langs" role="group" aria-label="Language"><button data-lang="en" lang="en">English</button><button data-lang="he" lang="he" dir="rtl">עברית</button><button data-lang="ar" lang="ar" dir="rtl">العربية</button></div>
 </div></header>
 
@@ -638,6 +665,15 @@ document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-press
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BASE={all:{src:'base-all-v4.jpg',n:31.805518554683438,s:31.733277251661814,w:35.119342803955085,e:35.25152206420899},city:{src:'base-city-v4.jpg',n:31.788521384834787,s:31.755685386137017,w:35.195474624633796,e:35.25555610656739}};
 const IW=1280,IH=822,merc=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360));
+const SATZ={all:15,city:16};
+function satSVG(b){const z=b===BASE.city?SATZ.city:SATZ.all,n=2**z,tx=lo=>(lo+180)/360*n,ty=la=>{const r=la*Math.PI/180;return(1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n};
+const x0=tx(b.w),x1=tx(b.e),y0=ty(b.n),y1=ty(b.s),sx=1280/(x1-x0),sy=822/(y1-y0);let o='';
+for(let y=Math.floor(y0);y<y1;y++)for(let x=Math.floor(x0);x<x1;x++)o+=`<image href="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}" x="${((x-x0)*sx).toFixed(2)}" y="${((y-y0)*sy).toFixed(2)}" width="${(sx+.6).toFixed(2)}" height="${(sy+.6).toFixed(2)}" preserveAspectRatio="none"/>`;return o}
+window.satSVG=satSVG;
+function satify(root){(root||document).querySelectorAll('img').forEach(im=>{const m=(im.getAttribute('src')||'').match(/base-(all|city)-v\d+\.jpg/);if(!m||im.dataset.sat)return;im.dataset.sat=1;if(im.id==='rCity'){im.style.display='none';return}
+const sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','sat');sv.setAttribute('viewBox','0 0 1280 822');sv.setAttribute('preserveAspectRatio','none');sv.setAttribute('aria-hidden','true');sv.innerHTML=satSVG(BASE[m[1]]);im.after(sv)})}
+new MutationObserver(ms=>{for(const m of ms)if(m.addedNodes.length){satify();break}}).observe(document.documentElement,{childList:true,subtree:true});
+addEventListener('DOMContentLoaded',()=>satify());setTimeout(satify,0);
 const XY=(b,la,lo)=>[(lo-b.w)/(b.e-b.w)*IW,(merc(b.n)-merc(la))/(merc(b.n)-merc(b.s))*IH];
 const inB=(b,la,lo)=>la<b.n&&la>b.s&&lo>b.w&&lo<b.e;
 const LINE={};for(const k in BASE)LINE[k]=REAL.map(p=>XY(BASE[k],p[0],p[1]).map(n=>n.toFixed(1)).join(',')).join(' ');
@@ -755,6 +791,7 @@ h+=`${LANG==='en'||X?'':`<section class="agree prose"><p lang="${LANG}">${T('The
 h+=`<div class="drawers">${DR('bg',T('Background'),`<p>${T('The full Israeli and Palestinian accounts of this place are in research. Until then, here is what the route map says about it:')}</p><p>${esc(story(t))}</p>`,true)}${tlHTML}</div>`;
 }
 
+h+=`<section class="cmts" id="cmts" data-n="${t.n}"></section>`;
 h+=`<nav class="pn" aria-label="Other signs"><a class="btn alt" href="#sign-${prev.n}">${esc(F().sign(prev.n,nmS(prev)))}</a><a class="btn" href="#sign-${next.n}">${esc(F().sign(next.n,nmS(next)))}</a></nav></div></div>`;
 $('sign-view').innerHTML=h;return true}
 
@@ -874,7 +911,7 @@ const pad=60;x0-=pad;x1+=pad;y0-=pad;y1+=pad;const W=m.clientWidth||640,H=m.clie
 if(w/h<ar){const nw=h*ar;x0-=(nw-w)/2;w=nw}else{const nh=w/ar;y0-=(nh-h)/2;h=nh}
 if(w>1280){const k=1280/w;w=1280;h*=k}if(h>822){const k=822/h;h=822;w*=k}
 x0=Math.max(0,Math.min(1280-w,x0));y0=Math.max(0,Math.min(822-h,y0));
-m.innerHTML=`<svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(lT(mapLoop)[0])}"><image href="${b.src}" x="0" y="0" width="1280" height="822" preserveAspectRatio="none"/>${loopSVG(L)}</svg>`}
+m.innerHTML=`<svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(lT(mapLoop)[0])}"><image href="${b.src}" x="0" y="0" width="1280" height="822" preserveAspectRatio="none"/>${satSVG(b)}${loopSVG(L)}</svg>`}
 function drawLoops(){
 const COLS=['blue','green','white','brown','blue','green','white','brown'];
 $('lsel').innerHTML=LOOPS.map((L,i)=>{const o=i===loop,X=lT(i);return `<li class="lb c-${COLS[i%COLS.length]}${o?' open':''}"><button data-l="${i}" aria-expanded="${o}"><span class="lbh"><span class="ln">${esc(X[0])}</span><span class="km">${L.km} ${F().km}</span><span class="pm" aria-hidden="true"></span></span></button>
@@ -1061,12 +1098,14 @@ if($('pFull'))$('pFull').onclick=()=>{endRun()};
 g.focus({preventScroll:true})}
 
 /* router */
+function setPage(){const h=location.hash;const pg=/^#(route|routes|loops|preview)$/.test(h)?'routes':/^#timeline$/.test(h)?'timeline':'home';if(document.body.dataset.page!==pg){document.body.dataset.page=pg;scrollTo(0,0);setTimeout(()=>{dispatchEvent(new Event('resize'));try{loopMap()}catch(e){}},50)}document.querySelectorAll('.top nav a').forEach(a=>a.classList.toggle('on',a.dataset.pg===pg&&!document.body.classList.contains('sign')))}
 function route(){
 const m=location.hash.match(/^#sign-(\d+)$/);
 if(m&&signPage(+m[1])){document.body.classList.add('sign');scrollTo(0,0)}
 else if(location.hash==='#qr'&&qrSheet()){document.body.classList.add('sign');scrollTo(0,0)}
 else if(location.hash==='#run'){const was=!!$('runBody');runPage();document.body.classList.add('sign');if(!was)scrollTo(0,0)}
-else{document.body.classList.remove('sign');const el=location.hash&&document.querySelector(location.hash);if(el)el.scrollIntoView()}
+else{document.body.classList.remove('sign');setPage();const el=location.hash&&document.querySelector(location.hash);if(el&&!/^#(route|routes|timeline)$/.test(location.hash))el.scrollIntoView()}
+if(m&&window.SHC)SHC(+m[1]);
 }
 addEventListener('hashchange',route);
 const stepSign=d=>{const m=location.hash.match(/^#sign-(\d+)$/);if(!m)return;const N=SIGNS.length;location.hash='#sign-'+(((+m[1]-1+d)%N+N)%N+1)};
@@ -1081,6 +1120,7 @@ renderAll();route();
 </script>
 <script src="quotes.js"></script>
 <script src="edges.js"></script>
+<script src="comments.js"></script>
 <script>
 (()=>{const ids=['home','about','why','voices','preview','route','loops','timeline','community','partners'];
 const ns='http://www.w3.org/2000/svg';let k=0;
