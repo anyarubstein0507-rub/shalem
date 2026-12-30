@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shalem</title>
+<meta name="claude:search" content="Shalem is a website for a shared running, cycling and walking route through Jerusalem with history signs at each stop. Read each place from an Israeli and a Palestinian perspective, with a timeline, sources and keep learning links to films, podcasts, testimonies and reading for most signs, search the signs by keyword, follow the route on a real street map, see the community counter, plan a run with sign pop-ups, and watch the loop draw itself over the hills in 3D. Like a walking-tour guide crossed with a history lesson.">
+<style>
+@font-face{font-family:Ratzif;src:url(fonts/ratzif-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Ratzif;src:url(fonts/ratzif-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{color-scheme:light;--blue:#C2D6EA;--green:#E5E798;--brown:#22150D;--white:#F3E8DA;--orange:#E64F18;--m:64px;--g:24px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--white);color:var(--brown);font:400 16px/1.2 Ratzif,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3{font-weight:700;line-height:1;text-wrap:balance}
+.steps b,.slist .t,.tl .d,.tot b{line-height:1}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3,html[lang=ar] .steps b,html[lang=ar] .slist .t,html[lang=ar] .tl .d{line-height:1.2}p{text-wrap:pretty}
+[lang=ar]{font-family:Ratzif,sans-serif}
+a{color:inherit;text-underline-offset:3px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.w{max-width:1368px;margin:0 auto;padding:0 var(--m)}
+@media(max-width:860px){:root{--m:16px;--g:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<style>
+:root{--eh:96px}@media(max-width:700px){:root{--eh:48px}}
+.edged{position:relative}
+.edge{position:absolute;left:0;top:calc(var(--eh) * -1 + 1px);width:100%;height:var(--eh);display:block;z-index:2;pointer-events:none}
+.pre-edge{padding-bottom:calc(var(--eh) + 32px)!important}
+</style>
+<style>
+.photo.has{padding:0;background:none;gap:8px;justify-content:flex-start;min-height:0}
+.photo.has .pm{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--brown)}
+.photo.has .pc{margin:0;font-size:16px;line-height:1.2}
+.pt{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.pt button{padding:0;border:0;background:none;cursor:pointer;display:block}
+.pt img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.pt button[aria-pressed=true]{outline:2px solid var(--brown);outline-offset:2px}
+</style>
+<script>document.addEventListener('click',e=>{const b=e.target.closest('.pt button');if(!b)return;const box=b.closest('.photo'),p=PHOTOS[+location.hash.replace(/\D/g,'')];if(!p)return;const x=p[+b.dataset.ph];box.querySelector('.pm').src=x[0];box.querySelector('.pm').alt=x[1];box.querySelector('.pc').textContent=x[1];box.querySelectorAll('.pt button').forEach(q=>q.setAttribute('aria-pressed',q===b))});</script>
+<style>
+.sn{all:unset;box-sizing:border-box;flex:none;width:40px;height:40px;border-radius:50%;background:var(--brown);color:var(--white);display:grid;place-items:center;font:700 16px/1 Ratzif,sans-serif}
+.sn.m{border-radius:0}
+.htl.trail .yr.tn{justify-content:flex-start!important;height:auto!important;min-height:80px}
+.htl .tn b.sn{font-size:16px;font-weight:700;line-height:1}
+.htl .sl{display:flex;align-items:center;gap:8px;margin-top:4px}
+.htl a.ev:hover .sn,.htl a.tn:hover .sn{background:var(--orange);color:var(--brown)}
+.cnav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cn{width:48px;height:48px;border:0;padding:0;background:var(--white);display:grid;place-items:center;cursor:pointer}
+.cn svg{width:24px;height:24px;fill:none;stroke:var(--brown);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .cn svg{transform:scaleX(-1)}
+</style>
+<style>
+#community .tot{display:flex!important;flex-direction:column;gap:8px!important;margin-bottom:64px}
+#community .tot .q{all:unset;box-sizing:border-box;position:relative;display:block;width:100%;height:112px;overflow:hidden;cursor:pointer;padding:0!important}
+#community .q[data-c=brown]{background:var(--brown);color:var(--white)}
+#community .q[data-c=blue]{background:var(--blue);color:var(--brown)}
+#community .q[data-c=lime]{background:var(--green);color:var(--brown)}
+#community .q[data-c=white]{background:var(--white);color:var(--brown)}
+#community .q .qa,#community .q .qb{position:absolute;inset:0;display:flex;align-items:center;gap:24px;padding:0 32px;transition:transform .55s cubic-bezier(.6,0,.2,1)}
+#community .q .qa{font:700 32px/1.2 Ratzif,sans-serif}
+#community .q .qb{transform:translateX(100%)}
+#community .q:hover .qa,#community .q:focus-visible .qa,#community .q.on .qa{transform:translateX(-100%)}
+#community .q:hover .qb,#community .q:focus-visible .qb,#community .q.on .qb{transform:none}
+#community .q b{font:700 64px/1 Ratzif,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#community .q .qb span{font-size:24px;line-height:1.2}
+#community .q:focus-visible{outline:2px solid var(--brown);outline-offset:4px}
+[dir=rtl] #community .q .qb{transform:translateX(-100%)}
+[dir=rtl] #community .q:hover .qb,[dir=rtl] #community .q:focus-visible .qb,[dir=rtl] #community .q.on .qb{transform:none}
+[dir=rtl] #community .q:hover .qa,[dir=rtl] #community .q:focus-visible .qa,[dir=rtl] #community .q.on .qa{transform:translateX(100%)}
+@media(max-width:700px){#community .tot .q{height:96px}#community .q .qa,#community .q .qb{padding:0 24px;gap:16px}#community .q .qa{font-size:20px}#community .q b{font-size:40px}#community .q .qb span{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#community .q .qa,#community .q .qb{transition:none}}
+</style>
+<script>document.addEventListener('click',e=>{const q=e.target.closest('#community .q');if(q)q.classList.toggle('on')});</script>
+<style>
+#about .do{display:flex;flex-direction:column;gap:24px}
+#about .do h3{font-size:32px;line-height:1.2}
+#about .do ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:16px}
+#about .do li{font-size:24px;line-height:1.2;padding-inline-start:24px;position:relative}
+#about .do li::before{content:"";position:absolute;inset-inline-start:0;top:.45em;width:8px;height:8px;background:var(--brown)}
+#about h2{margin-bottom:24px}
+#about .a p{font-size:20px;line-height:1.2;max-width:640px}
+#about .do li{font-size:20px}
+@media(max-width:700px){#about .do h3{font-size:24px}#about .do li,#about .a p{font-size:16px}}
+</style>
+<style>
+.lock .logo{height:48px;width:auto;display:block}
+.name .big .logo{height:96px;width:auto;display:block}
+@media(max-width:700px){.lock .logo{height:40px}.name .big .logo{height:72px}}
+</style>
+<link rel="icon" href="logos/shalem.svg" type="image/svg+xml">
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--white)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:72px;flex-wrap:wrap}
+.lock{display:flex;gap:8px;align-items:baseline;text-decoration:none;font-size:32px;line-height:1}
+.top nav{display:flex;gap:24px;flex-wrap:wrap}
+.top nav a{text-decoration:none;padding:12px 0}
+.top nav a:hover{text-decoration:underline}
+.langs{display:flex;gap:4px;flex-shrink:0}
+.langs button{border:0;background:none;min-height:40px;padding:0 12px;border-radius:20px;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--brown);color:var(--white)}
+.langs button[lang=ar]{font-family:Ratzif,sans-serif}
+html[lang=ar] body{font-family:Ratzif,sans-serif}
+[dir=rtl] .names,[dir=rtl] .sh .r{align-items:flex-start}
+@media(max-width:860px){.top .w{flex-wrap:wrap;gap:0 16px}.top nav{order:3;flex-basis:100%}.top nav{flex-wrap:nowrap;overflow-x:auto;gap:16px;scrollbar-width:none}.top nav a{white-space:nowrap;flex-shrink:0}.top nav{flex:1 1 100%;justify-content:flex-start;padding-bottom:8px}.lock{flex-shrink:0}}
+</style>
+<header class="top"><div class="w">
+<a class="lock" href="#home" aria-label="Shalem, home"><svg class="logo" viewBox="0 0 553.06 337.04" fill="currentColor" role="img" aria-label="שלם سليم Shalem"><path d="M7.1,325.49v-75.36c0-31.76,14.83-54.4,32.33-72.6,15.04-15.63,29.89-29.96,62.63-28.1,50.38,2.87,42.06,59.85,81.04,51.53,11.5-2.45-5,25.94-8.04,36.08-17.23,0-19.25-4.7-26.05-12.25-2.36-2.03-5.07-1.69-6.75,1.01-10.81,16.89-27.72,27.37-45.62,27.37s-32.44-9.13-41.56-24.33c-1.69-2.7-4.73-3.38-6.76-1.35-6.76,6.09-10.48,12.17-10.48,24.33v73.66c0,2.37-1.68,4.05-4.05,4.05H11.15c-2.36,0-4.05-1.69-4.05-4.05ZM73.67,206.21c6.76,10.14,16.21,15.88,25.68,15.88,10.48,0,20.61-6.42,27.37-18.25,1.35-2.03,1.01-4.39-.35-6.42-7.43-9.12-15.2-16.22-26.69-16.22-12.49,0-25.49,4.39-31.92,14.53-1.35,2.03,4.21,7.77,5.9,10.48Z"/><path d="M155.72,206.37c10.48,0,19.6-1.69,27.37-5.41,1.69-.67,2.36-11.07,2.36-12.42v-32.18c0-2.37,1.69-4.06,4.05-4.06h22.31c2.36,0,4.05,1.69,4.05,4.06v40.89c0,1.35.68,3.04,2.37,3.71,7.77,3.72,16.89,5.41,27.36,5.41,3.72,10.81,4.4,21.63,0,31.77-15.88,0-29.73-3.38-41.89-9.46-2.03-1.35-4.4-1.35-6.43-.34-13.86,8.02-14.23,11.67-36.01,6.76-4.39-10.47-9.94-18.25-5.55-28.73ZM180.39,247.25c8.79,0,14.2,5.41,14.2,14.53s-5.41,14.19-14.2,14.19-14.53-5.41-14.53-14.19,5.41-14.53,14.53-14.53ZM220.27,247.25c8.79,0,14.19,5.41,14.19,14.53s-5.4,14.19-14.19,14.19-14.53-5.41-14.53-14.19,5.4-14.53,14.53-14.53Z"/><path d="M280.02,84.77h-60.5c-2.37,0-4.06-1.69-4.06-4.05v-22.31c0-2.36,1.69-4.05,4.06-4.05h65.18"/><path d="M215.47,69.96V9.47c0-2.37,1.69-4.06,4.05-4.06h22.31c2.36,0,4.05,1.69,4.05,4.06v65.18"/><path d="M245.62,206.37c10.48,0,19.6-1.69,27.37-5.41,1.69-.67,2.36-2.36,2.36-3.71V58.39c0-2.37,1.69-4.05,4.05-4.05h22.31c2.36,0,4.05,1.69,4.05,4.05v138.86c0,1.35.68,3.04,2.37,3.71,7.76,3.72,16.89,5.41,27.36,5.41,3.72,10.81,4.4,21.63,0,31.77-15.88,0-29.73-3.38-41.89-9.46-2.03-1.35-4.4-1.35-6.43-.34-11.83,6.42-26.36,9.8-41.56,9.8-4.39-10.47-4.39-21.29,0-31.77Z"/><path d="M448.71,231.38c-2.36-1.35-5.07-1.01-7.09,0-8.79,4.73-19.93,7.43-31.76,7.43-13.19,0-25.35-2.7-35.48-8.11-2.37-1.35-5.08-1.01-7.11,0-8.79,4.73-19.93,7.43-31.76,7.43-3.72-10.14-4.05-20.95,0-31.77,7.44,0,13.52-.67,18.25-2.7,1.68-.68,2.36-2.03,2.69-3.38l8.12-93.22c.33-2.03,2.36-3.72,4.72-3.38l22.54,5.66c2.36.33,3.72,2.36,3.37,4.73l-7.33,85.19c-.33,2.03.35,3.38,2.03,4.05,5.75,2.37,12.17,3.72,19.94,3.72s13.17-.68,18.24-2.71c1.69-.67,2.37-2.03,2.71-3.38l8.11-44.27c.35-2.03,2.37-3.71,4.73-3.38l21.96,3.72c2.37.34,3.72,2.37,3.39,4.73l-6.76,38.18c-.33,2.03.33,3.38,2.03,4.06,5.75,2.36,12.16,3.71,19.93,3.71,19.27,0,30.41-10.81,30.41-29.06,0-8.45-.68-19.94-2.36-33.79-.35-2.7,1.35-4.39,3.72-4.73l21.96-2.37c2.03-.34,4.05,1.35,4.39,3.38,2.03,13.18,3.39,26.69,3.39,36.15,0,37.51-24.33,62.18-61.5,62.18-13.17,0-25.35-2.71-35.48-8.11Z"/></svg></a>
+<nav aria-label="Sections"><a href="#about">The project</a><a href="#route">The route</a><a href="#loops">Loops</a><a href="#timeline">Timeline</a><a href="#community">Community</a><a href="#partners">Partners</a></nav>
+<div class="langs" role="group" aria-label="Language"><button data-lang="en" lang="en">English</button><button data-lang="he" lang="he" dir="rtl">עברית</button><button data-lang="ar" lang="ar" dir="rtl">العربية</button></div>
+</div></header>
+
+<main id="home-view">
+
+<style>
+.hero{background:var(--blue)}
+.hero .w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g);padding-top:64px;padding-bottom:64px;align-items:center}
+.hero .txt{grid-column:1/6;display:flex;flex-direction:column;gap:24px}
+.hero h1{font-size:48px}
+.hero .pic{grid-column:6/-1}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;background:var(--brown);color:var(--white);text-decoration:none;border:0;cursor:pointer}
+.btn.alt{background:var(--white);color:var(--brown)}
+@media(max-width:860px){.hero .txt,.hero .pic{grid-column:1/-1}}
+</style>
+<section class="hero" id="home"><div class="w">
+<div class="txt">
+<h1>One loop through both sides of Jerusalem</h1>
+<p>Shalem is a running, cycling and walking route that links East and West Jerusalem in a single 61 km loop. At every stop a sign tells the history of the place twice: once as Israelis tell it, and once as Palestinians do.</p>
+<div class="btns"><a class="btn" href="#route">See the route</a><a class="btn alt" href="#timeline">Read the signs</a></div>
+</div>
+<div class="pic"><div class="frame" id="heroMap"></div></div>
+</div></section>
+
+<style>
+.sec{padding:96px 0}
+.sec h2{font-size:48px;margin-bottom:32px}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px var(--g)}
+.cols>.a{grid-column:1/7}.cols>.b{grid-column:7/-1}
+.prose{display:flex;flex-direction:column;gap:16px;max-width:640px}
+.prose h3{font-size:32px;margin-top:16px}
+.steps{list-style:none;padding:0;display:flex;flex-direction:column;gap:24px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;counter-increment:s}
+.steps li::before{content:counter(s);width:48px;height:48px;border-radius:50%;background:var(--blue);color:var(--brown);display:grid;place-items:center;font-size:16px}
+.steps b{font-weight:300;font-size:32px;display:block;margin-bottom:8px}
+.name{background:var(--brown);color:var(--white);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.name .big{display:flex;gap:12px;font-size:48px;line-height:1.2}
+@media(max-width:860px){.cols>.a,.cols>.b{grid-column:1/-1}}
+</style>
+<section class="sec" id="about"><div class="w">
+<div class="cols">
+<div class="a prose">
+<h2>Learn the full history, from both sides</h2>
+<p>Jerusalem is undoubtedly the most interesting and the most complicated place in the world. It is a living open-air museum, but as someone who grew up in Jerusalem, the information we learn often feels incomplete, depending on where I am in Jerusalem and who provides that information. The knowledge I have about Jerusalem depends on which side of the conflict I was born on, which side of the border, and how much the people around me decide to share and learn. Unlearning our biases and learning new information is a very intentional, active process. With Shvil Shalem we try to make it more accessible, through something we all do anyway as Jerusalemites: walk, run and cycle through the hills.</p>
+</div>
+<div class="b" style="display:flex;flex-direction:column;gap:48px">
+<div class="do"><h3>Cover a trail that goes through all sides of Jerusalem</h3><ul><li>Do specific loops and sections based on theme or distance.</li><li>Find others who want to learn and explore.</li><li>Learn more than the history: the narratives, perspectives and real experiences of people who live right where you stand.</li></ul></div>
+<div class="name">
+<div class="big"><svg class="logo" viewBox="0 0 553.06 337.04" fill="currentColor" role="img" aria-label="שלם سليم Shalem"><path d="M7.1,325.49v-75.36c0-31.76,14.83-54.4,32.33-72.6,15.04-15.63,29.89-29.96,62.63-28.1,50.38,2.87,42.06,59.85,81.04,51.53,11.5-2.45-5,25.94-8.04,36.08-17.23,0-19.25-4.7-26.05-12.25-2.36-2.03-5.07-1.69-6.75,1.01-10.81,16.89-27.72,27.37-45.62,27.37s-32.44-9.13-41.56-24.33c-1.69-2.7-4.73-3.38-6.76-1.35-6.76,6.09-10.48,12.17-10.48,24.33v73.66c0,2.37-1.68,4.05-4.05,4.05H11.15c-2.36,0-4.05-1.69-4.05-4.05ZM73.67,206.21c6.76,10.14,16.21,15.88,25.68,15.88,10.48,0,20.61-6.42,27.37-18.25,1.35-2.03,1.01-4.39-.35-6.42-7.43-9.12-15.2-16.22-26.69-16.22-12.49,0-25.49,4.39-31.92,14.53-1.35,2.03,4.21,7.77,5.9,10.48Z"/><path d="M155.72,206.37c10.48,0,19.6-1.69,27.37-5.41,1.69-.67,2.36-11.07,2.36-12.42v-32.18c0-2.37,1.69-4.06,4.05-4.06h22.31c2.36,0,4.05,1.69,4.05,4.06v40.89c0,1.35.68,3.04,2.37,3.71,7.77,3.72,16.89,5.41,27.36,5.41,3.72,10.81,4.4,21.63,0,31.77-15.88,0-29.73-3.38-41.89-9.46-2.03-1.35-4.4-1.35-6.43-.34-13.86,8.02-14.23,11.67-36.01,6.76-4.39-10.47-9.94-18.25-5.55-28.73ZM180.39,247.25c8.79,0,14.2,5.41,14.2,14.53s-5.41,14.19-14.2,14.19-14.53-5.41-14.53-14.19,5.41-14.53,14.53-14.53ZM220.27,247.25c8.79,0,14.19,5.41,14.19,14.53s-5.4,14.19-14.19,14.19-14.53-5.41-14.53-14.19,5.4-14.53,14.53-14.53Z"/><path d="M280.02,84.77h-60.5c-2.37,0-4.06-1.69-4.06-4.05v-22.31c0-2.36,1.69-4.05,4.06-4.05h65.18"/><path d="M215.47,69.96V9.47c0-2.37,1.69-4.06,4.05-4.06h22.31c2.36,0,4.05,1.69,4.05,4.06v65.18"/><path d="M245.62,206.37c10.48,0,19.6-1.69,27.37-5.41,1.69-.67,2.36-2.36,2.36-3.71V58.39c0-2.37,1.69-4.05,4.05-4.05h22.31c2.36,0,4.05,1.69,4.05,4.05v138.86c0,1.35.68,3.04,2.37,3.71,7.76,3.72,16.89,5.41,27.36,5.41,3.72,10.81,4.4,21.63,0,31.77-15.88,0-29.73-3.38-41.89-9.46-2.03-1.35-4.4-1.35-6.43-.34-11.83,6.42-26.36,9.8-41.56,9.8-4.39-10.47-4.39-21.29,0-31.77Z"/><path d="M448.71,231.38c-2.36-1.35-5.07-1.01-7.09,0-8.79,4.73-19.93,7.43-31.76,7.43-13.19,0-25.35-2.7-35.48-8.11-2.37-1.35-5.08-1.01-7.11,0-8.79,4.73-19.93,7.43-31.76,7.43-3.72-10.14-4.05-20.95,0-31.77,7.44,0,13.52-.67,18.25-2.7,1.68-.68,2.36-2.03,2.69-3.38l8.12-93.22c.33-2.03,2.36-3.72,4.72-3.38l22.54,5.66c2.36.33,3.72,2.36,3.37,4.73l-7.33,85.19c-.33,2.03.35,3.38,2.03,4.05,5.75,2.37,12.17,3.72,19.94,3.72s13.17-.68,18.24-2.71c1.69-.67,2.37-2.03,2.71-3.38l8.11-44.27c.35-2.03,2.37-3.71,4.73-3.38l21.96,3.72c2.37.34,3.72,2.37,3.39,4.73l-6.76,38.18c-.33,2.03.33,3.38,2.03,4.06,5.75,2.36,12.16,3.71,19.93,3.71,19.27,0,30.41-10.81,30.41-29.06,0-8.45-.68-19.94-2.36-33.79-.35-2.7,1.35-4.39,3.72-4.73l21.96-2.37c2.03-.34,4.05,1.35,4.39,3.38,2.03,13.18,3.39,26.69,3.39,36.15,0,37.51-24.33,62.18-61.5,62.18-13.17,0-25.35-2.71-35.48-8.11Z"/></svg></div>
+<p>Shalem is one of the oldest names of Jerusalem, used in Genesis long before the city was called Jerusalem. It comes from a root Hebrew and Arabic share, ש-ל-ם / س-ل-م, so both hear the same thing in it: whole, safe, at peace.</p>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="sec" id="why" style="padding-top:0"><div class="w">
+<h2>One place, two stories</h2>
+<div class="prose">
+<p>The same place can tell two different stories. A gate, a hill, a street corner, a year: for people on one side it means one thing, and for people on the other it means something else.</p>
+<p>Most of us grow up hearing only our own story. Shalem puts both on the same sign, side by side and with the same space. Not to decide who is right, but so that when you stand in a place, you know what it means to the person standing next to you.</p>
+<p style="font-size:32px;line-height:1.2">It's time we listened to each other.</p>
+</div>
+</div></section>
+
+<style>
+.voices{position:relative}
+.vstage{position:sticky;top:var(--hh,80px);height:calc(100vh - var(--hh,80px));overflow:hidden}
+.vhd{padding-top:48px}.vstage h2{font-size:48px;line-height:1;margin:0}
+.vcard{position:absolute;left:50%;top:56%;margin:0;width:min(640px,calc(100vw - 48px));box-sizing:border-box;padding:40px 40px 32px;display:flex;flex-direction:column;gap:32px;will-change:transform}
+.vcard blockquote{margin:0;font-size:24px;line-height:1.2}
+.vcard figcaption{font-size:16px;line-height:1.2;display:flex;align-items:center;gap:16px}
+.vcard .pic{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:16px;line-height:1;background:var(--white);color:var(--brown)}
+.v-blue .pic,.v-green .pic{background:var(--brown);color:var(--white)}
+.v-orange{background:var(--orange);color:var(--white)}
+.v-blue{background:var(--blue);color:var(--brown)}
+.v-brown{background:var(--brown);color:var(--white)}
+.v-green{background:var(--green);color:var(--brown)}
+@media(max-width:600px){.vcard{padding:24px;gap:24px}.vcard blockquote{font-size:16px}.vstage h2{font-size:32px}.vhd{padding-top:32px}}
+</style>
+<section class="voices" id="voices"><div class="vstage"><div class="w vhd"><h2>What people on the ground are saying.</h2></div></div></section>
+
+<style>
+.pv{background:var(--blue);padding:96px 0 48px}
+.pv h2{font-size:48px;margin-bottom:32px}
+.pvw{position:relative;height:min(78vh,760px);min-height:420px;overflow:hidden;touch-action:pan-y}
+.pvw canvas{display:block;width:100%;height:100%;cursor:grab}
+.pvl{position:absolute;inset:0;pointer-events:none}
+.pv-m{position:absolute;left:0;top:0;pointer-events:auto;width:28px;height:28px;border-radius:50%;border:0;background:var(--brown);color:var(--white);font:inherit;font-size:12px;line-height:28px;padding:0;cursor:pointer}
+.pv-m.sq{border-radius:0}.pv-m.on{background:var(--orange)}
+.pvbar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 24px;align-items:center;margin-top:24px}
+.pvbar input{accent-color:var(--orange);width:100%;min-height:44px}
+.pvcap{grid-column:1/-1;display:flex;gap:24px;align-items:baseline;flex-wrap:wrap}
+.pvcap b{font-weight:300;font-size:32px;line-height:1}
+@media(max-width:860px){.pv h2{font-size:32px}.pvw{height:62vh}}
+</style>
+<section class="pv" id="preview"><div class="w"><h2>The loop from above</h2></div>
+<div class="pvw" id="pvW"><canvas id="pvC" aria-label="A 3D model of the Jerusalem hills with the Shalem loop in orange"></canvas><div class="pvl" id="pvL"></div><div class="pvcard" id="pvCard" hidden aria-live="polite"></div><div hidden><button id="pvPlay"></button><input id="pvR" type="range"><b id="pvN"></b><span id="pvK"></span></div></div>
+</section>
+
+<style>
+.rt{background:var(--blue);padding:96px 0}
+.rt .cols{align-items:start}
+.rt .a{grid-column:1/9}.rt .b{grid-column:9/-1}
+.views{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.views button{min-height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--white);cursor:pointer}
+.views button[aria-pressed=true]{background:var(--brown);color:var(--white)}
+.frame{position:relative;aspect-ratio:1280/822;border-radius:16px;overflow:hidden;background:var(--blue)}
+.frame img,.frame svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.frame .stop{cursor:pointer}
+.card{background:var(--brown);color:var(--white);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:16px}
+.card h3{font-size:32px}
+.names{display:flex;flex-direction:column;align-items:flex-end}
+.rlist{list-style:none;padding:0;margin-top:24px;max-height:560px;overflow:auto}
+.rlist button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;min-height:48px;cursor:pointer}
+.n{width:32px;height:32px;border-radius:50%;background:var(--brown);color:#fff;display:grid;place-items:center;font-size:16px}
+.m .n{border-radius:0}
+.rlist [aria-current=true] .n{background:var(--orange)}
+.km{font-variant-numeric:tabular-nums}
+.secs{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.secs button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;min-height:48px;padding:12px 24px;border-radius:24px;background:var(--white);cursor:pointer}
+.secs button[aria-pressed=true]{background:var(--brown);color:var(--white)}
+.secs button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+@media(max-width:860px){.rt .a,.rt .b{grid-column:1/-1}}
+</style>
+<section class="rt" id="route"><div class="w">
+<div class="rhd"><h2 style="font-size:48px">The route</h2><button class="btn near" id="nearBtn">Find what's near me</button></div>
+<div class="cols">
+<div class="a">
+<div class="frame zf" id="rF"><div class="zm" id="rZ"><img id="rImg" alt="" src="base-all-v3.jpg"><img id="rCity" alt="" src="base-city-v3.jpg"><svg id="rMap" viewBox="0 0 1280 822" role="img" aria-label="The Shalem route on a Jerusalem street map"></svg></div><div class="zb"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&#8722;</button></div></div>
+<ul class="legend" id="rLeg"></ul>
+</div>
+<div class="b">
+<div class="card" id="rCard" aria-live="polite"></div>
+<ol class="rlist" id="rList" hidden></ol>
+</div>
+</div>
+</div></section>
+
+
+<style>
+.search{display:flex;flex-direction:column;gap:8px;max-width:640px;margin-bottom:48px}
+.search input{min-height:48px;border:0;border-radius:24px;padding:0 24px;background:#fff;font-size:16px}
+.slist{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px var(--g)}
+.slist a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:16px 0;text-decoration:none}
+.slist .n{width:48px;height:48px;font-size:16px}
+.slist .t{font-size:32px;display:block}
+.slist .s{display:block}
+.slist .k{display:block}
+@media(max-width:860px){.slist{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.loops .cols{align-items:start}
+.loops .a{grid-column:1/6}.loops .b{grid-column:6/-1;display:flex;flex-direction:column;gap:24px}
+.lsel{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.lsel button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;width:100%;min-height:48px;padding:12px 24px;border-radius:24px;background:#fff;cursor:pointer}
+.lsel button[aria-pressed=true]{background:var(--brown);color:var(--white)}
+.lsel button:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips a{display:inline-flex;align-items:center;min-height:32px;padding:0 16px;border-radius:16px;background:var(--blue);text-decoration:none}
+@media(max-width:860px){.loops .a,.loops .b{grid-column:1/-1}}
+</style>
+<section class="sec loops" id="loops"><div class="w">
+<h2>Selected routes</h2>
+
+<div class="cols">
+<div class="a"><ol class="lsel" id="lsel"></ol></div>
+<div class="b" id="ldet" aria-live="polite"></div>
+</div>
+</div></section>
+
+<style>
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px var(--g)}
+.info div{display:flex;flex-direction:column;gap:16px;max-width:640px}
+.info h3{font-size:32px}
+@media(max-width:860px){.info{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+
+<section class="sec" id="signs" hidden><div class="w">
+<h2>The signs</h2>
+<div class="search">
+<label for="q">Search the signs by place, year or keyword</label>
+<input id="q" type="search" placeholder="Try 1948, railway, spring, border" autocomplete="off">
+<p id="qn"></p>
+</div>
+<ol class="slist" id="sList"></ol>
+</div></section>
+
+<style>
+#timeline{position:relative}
+.tlpin{position:sticky;top:var(--hh,80px);height:calc(100vh - var(--hh,80px));overflow:hidden;display:flex;flex-direction:column;justify-content:flex-start;padding-top:48px;gap:40px;box-sizing:border-box}
+.tlhd{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding-inline:var(--m)}
+.tlpin h2{font-size:48px}
+.htl{position:relative}
+.htl.trail .yr.tn{height:80px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:8px;text-decoration:none;color:inherit}
+.htl .tn b{font-weight:300;font-size:32px;line-height:1}
+.htl .tn span{font-size:16px;line-height:1.2}
+.htl i.el{height:112px;background:none;margin-inline-end:0}
+.htl.trail li i.el::before{display:none}
+.prof{position:absolute;left:0;pointer-events:none;overflow:visible}
+.htl{list-style:none;margin:0;padding:0 var(--m);display:flex;width:max-content;will-change:transform}
+.htl li{flex:none;width:256px;padding-inline-end:32px;display:flex;flex-direction:column;gap:24px}
+.htl .yr{font-size:32px;line-height:1;height:64px;display:flex;align-items:flex-end;padding-inline-end:8px}
+.htl i{display:block;height:1px;background:var(--brown);margin-inline-end:-32px;position:relative}
+.htl li:not(.cont) i::before{content:"";position:absolute;inset-inline-start:0;top:-4px;width:9px;height:9px;border-radius:50%;background:var(--brown)}
+.htl li:last-child i{margin-inline-end:0}
+.htl .ev{display:flex;flex-direction:column;gap:8px}
+.htl .ev+.ev{margin-top:8px}
+@media(max-width:860px){.tlpin{gap:24px;padding-top:24px}.tlpin h2{font-size:32px}.tlhd{padding-inline:16px}.htl i.el{height:88px}.htl{padding:0 16px}.htl li{width:224px;padding-inline-end:24px}.htl i{margin-inline-end:-24px}}
+</style>
+<section id="timeline"><div class="tlpin" id="tlPin">
+<div class="tlhd"><h2>Timeline</h2><div class="seg" role="group" id="tlModes"></div><span class="tlar"><button class="arr" id="tlPrev" aria-label="Back">&#8592;</button><button class="arr" id="tlNext" aria-label="Forward">&#8594;</button></span></div>
+<div class="tlsc" id="tlSc"><ol class="htl" id="tl"></ol></div>
+</div></section>
+
+<style>
+.com{background:var(--green);padding:96px 0}
+.tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);margin-bottom:48px}
+.tot div{display:flex;flex-direction:column;gap:8px}
+.tot b{font-weight:300;font-size:48px;line-height:1.2;font-variant-numeric:tabular-nums}
+.feed{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.groups{list-style:none;padding:0;display:flex;flex-direction:column;gap:48px}
+.groups li{display:flex;flex-direction:column;gap:8px}
+.groups h3{font-size:32px}
+.groups .btn{align-self:start}
+.flow{display:flex;flex-direction:column;gap:16px}
+.run textarea{border:0;border-radius:16px;padding:16px 24px;background:#fff;font:inherit;font-size:16px;color:var(--brown);resize:vertical}
+.up{align-self:flex-start;cursor:pointer}
+.lmedia{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.lmedia div{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--blue)}
+.lmedia img,.lmedia video{width:100%;height:100%;object-fit:cover;display:block}
+.lmedia button{position:absolute;top:4px;inset-inline-end:4px;width:32px;height:32px;border-radius:50%;border:0;background:var(--brown);color:var(--white);cursor:pointer}
+.btn.share{background:var(--orange);color:#fff}
+#bStrava,#bGarmin,#cGo{background:var(--orange);color:#fff}
+.flow h3{font-size:32px}
+@media(max-width:860px){.tot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="com" id="community"><div class="w">
+<h2 style="font-size:48px;margin-bottom:32px">Community</h2>
+<div class="tot">
+<button class="q" data-c="brown"><span class="qa">How many people ran the trail?</span><span class="qb"><b id="cRun">0</b><span>people ran it</span></span></button>
+<button class="q" data-c="blue"><span class="qa">How many people cycled it?</span><span class="qb"><b id="cRide">0</b><span>people cycled it</span></span></button>
+<button class="q" data-c="lime"><span class="qa">How many people walked it?</span><span class="qb"><b id="cWalk">0</b><span>people walked it</span></span></button>
+<button class="q" data-c="white"><span class="qa">How many km were covered in total?</span><span class="qb"><b id="cKm">0</b><span>km covered together</span></span></button>
+</div>
+<div class="crow">
+<h3>Add your run</h3>
+<p>Connect your watch or app and your Shalem runs, rides and walks are added to the count.</p>
+<div class="btns"><button class="btn" id="bStrava">Connect Strava</button><button class="btn" id="bGarmin">Connect Garmin</button></div>
+<div id="cMsg" aria-live="polite"></div>
+</div>
+<h3 class="gh">Find people to go with</h3>
+<ul class="groups" id="groups"></ul>
+</div></div></section>
+<style>
+.pgroups{display:flex;flex-direction:column;gap:48px}
+.pgroups h3{font-size:32px;margin-bottom:24px}
+.logos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(var(--lc,4),max-content);align-items:center;gap:32px 56px}
+.logos li{display:flex;align-items:center}
+.logos img{display:block;height:40px;width:auto;max-width:120px;object-fit:contain}
+.join{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px var(--g);margin-top:96px}
+#partners{padding-top:48px}
+.join .a{grid-column:1/7}.join .b{grid-column:7/-1}
+@media(max-width:860px){.logos{grid-template-columns:repeat(4,max-content);gap:24px 16px;justify-content:space-between}.logos img{height:28px;max-width:84px}.join .a,.join .b{grid-column:1/-1}}
+</style>
+<section class="sec" id="partners"><div class="w">
+<div class="pgroups" id="pgroups"></div>
+</div></section>
+</main>
+
+<style>
+#sign-view{display:none}
+body.sign #home-view{display:none}body.sign #sign-view{display:block}
+.sh{background:var(--brown);color:var(--white);padding:64px 0}
+.sh .w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px var(--g)}
+.sh .l{grid-column:1/8;display:flex;flex-direction:column;gap:24px}
+.sh .r{grid-column:8/-1;display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-size:32px;line-height:1.2}
+.sh h1{font-size:48px}
+.sh .meta{order:3}
+.snav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.arrows{display:flex;gap:8px}
+.arr{width:48px;height:48px;border-radius:50%;background:var(--white);display:grid;place-items:center}
+.arr svg{width:24px;height:24px;fill:none;stroke:var(--brown);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .arr svg{transform:scaleX(-1)}
+.body{padding:64px 0 96px}
+.body .w{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px var(--g)}
+.media{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.media .frame{grid-column:1/8}
+.photo{grid-column:8/-1;background:var(--blue);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:16px;justify-content:space-between;min-height:240px}
+.photo ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:8px}
+.agree{grid-column:1/9}
+.side{grid-column:span 6;display:flex;flex-direction:column;gap:16px}
+.side h2,.agree h2,.refs h2{font-size:32px}
+.refs{grid-column:1/9;display:flex;flex-direction:column;gap:16px}
+.refs ol{padding-inline-start:24px;display:flex;flex-direction:column;gap:8px}
+.learn{grid-column:1/9;display:flex;flex-direction:column;gap:32px}
+.learn h2{font-size:32px}
+.learn h3{font-size:16px;color:var(--orange);margin-bottom:16px}
+.learn ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:24px}
+.learn li{display:flex;flex-direction:column;gap:4px}
+.learn .src{color:var(--brown)}
+.qr svg{display:block;width:100%;height:auto}
+.qrs{grid-column:1/-1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px var(--g)}
+.qrs li{display:flex;flex-direction:column;gap:16px;break-inside:avoid}
+.qrs .qr{width:160px}
+@media(max-width:860px){.qrs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pn{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.sh .l,.sh .r,.media .frame,.photo,.agree,.side,.refs,.learn{grid-column:1/-1}.sh .r{align-items:flex-start}}
+</style>
+<style>
+.run .w{align-items:start}
+.run .pl{grid-column:1/6;display:flex;flex-direction:column;gap:24px}
+.run .pr{grid-column:6/-1;display:flex;flex-direction:column;gap:24px}
+.run h2{font-size:32px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:48px;padding:0 24px;border-radius:24px;border:0;background:#fff;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--brown);color:var(--white)}
+.picks button{min-height:40px;padding:0 16px}
+.fld{display:flex;flex-direction:column;gap:8px}
+.fld select,.fld input[type=text],.fld input[type=date],.fld input[type=time]{min-height:48px;border:0;border-radius:24px;padding:0 24px;background:#fff;font-size:16px;color:var(--brown)}
+.fld input[type=range]{accent-color:var(--orange);width:100%;min-height:44px}
+.card .fld span{color:var(--white)}
+.inv .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.stats div{display:flex;flex-direction:column;gap:8px}
+.stats b{font-weight:300;font-size:48px;line-height:1;font-variant-numeric:tabular-nums}
+.btn.alt2{background:var(--blue);color:var(--brown)}
+.pop{position:fixed;inset-inline:0;bottom:0;z-index:10;background:var(--brown);color:var(--white);border-radius:16px 16px 0 0;padding:32px 0 48px;max-height:85vh;overflow:auto}
+.pin{max-width:720px;display:flex;flex-direction:column;gap:16px}
+.pin h2{font-size:32px}.pin h3{font-size:16px;color:var(--blue)}
+.pin section{display:flex;flex-direction:column;gap:16px}
+@media(max-width:860px){.run .pl,.run .pr{grid-column:1/-1}.stats b{font-size:32px}}
+</style>
+<article id="sign-view" aria-live="polite"></article>
+
+<style>
+footer{background:var(--brown);color:var(--white);padding:64px 0}
+footer .w{display:flex;flex-direction:column;gap:16px}
+</style>
+<footer><div class="w">
+<div class="lock"><svg class="logo" viewBox="0 0 553.06 337.04" fill="currentColor" role="img" aria-label="שלם سليم Shalem"><path d="M7.1,325.49v-75.36c0-31.76,14.83-54.4,32.33-72.6,15.04-15.63,29.89-29.96,62.63-28.1,50.38,2.87,42.06,59.85,81.04,51.53,11.5-2.45-5,25.94-8.04,36.08-17.23,0-19.25-4.7-26.05-12.25-2.36-2.03-5.07-1.69-6.75,1.01-10.81,16.89-27.72,27.37-45.62,27.37s-32.44-9.13-41.56-24.33c-1.69-2.7-4.73-3.38-6.76-1.35-6.76,6.09-10.48,12.17-10.48,24.33v73.66c0,2.37-1.68,4.05-4.05,4.05H11.15c-2.36,0-4.05-1.69-4.05-4.05ZM73.67,206.21c6.76,10.14,16.21,15.88,25.68,15.88,10.48,0,20.61-6.42,27.37-18.25,1.35-2.03,1.01-4.39-.35-6.42-7.43-9.12-15.2-16.22-26.69-16.22-12.49,0-25.49,4.39-31.92,14.53-1.35,2.03,4.21,7.77,5.9,10.48Z"/><path d="M155.72,206.37c10.48,0,19.6-1.69,27.37-5.41,1.69-.67,2.36-11.07,2.36-12.42v-32.18c0-2.37,1.69-4.06,4.05-4.06h22.31c2.36,0,4.05,1.69,4.05,4.06v40.89c0,1.35.68,3.04,2.37,3.71,7.77,3.72,16.89,5.41,27.36,5.41,3.72,10.81,4.4,21.63,0,31.77-15.88,0-29.73-3.38-41.89-9.46-2.03-1.35-4.4-1.35-6.43-.34-13.86,8.02-14.23,11.67-36.01,6.76-4.39-10.47-9.94-18.25-5.55-28.73ZM180.39,247.25c8.79,0,14.2,5.41,14.2,14.53s-5.41,14.19-14.2,14.19-14.53-5.41-14.53-14.19,5.41-14.53,14.53-14.53ZM220.27,247.25c8.79,0,14.19,5.41,14.19,14.53s-5.4,14.19-14.19,14.19-14.53-5.41-14.53-14.19,5.4-14.53,14.53-14.53Z"/><path d="M280.02,84.77h-60.5c-2.37,0-4.06-1.69-4.06-4.05v-22.31c0-2.36,1.69-4.05,4.06-4.05h65.18"/><path d="M215.47,69.96V9.47c0-2.37,1.69-4.06,4.05-4.06h22.31c2.36,0,4.05,1.69,4.05,4.06v65.18"/><path d="M245.62,206.37c10.48,0,19.6-1.69,27.37-5.41,1.69-.67,2.36-2.36,2.36-3.71V58.39c0-2.37,1.69-4.05,4.05-4.05h22.31c2.36,0,4.05,1.69,4.05,4.05v138.86c0,1.35.68,3.04,2.37,3.71,7.76,3.72,16.89,5.41,27.36,5.41,3.72,10.81,4.4,21.63,0,31.77-15.88,0-29.73-3.38-41.89-9.46-2.03-1.35-4.4-1.35-6.43-.34-11.83,6.42-26.36,9.8-41.56,9.8-4.39-10.47-4.39-21.29,0-31.77Z"/><path d="M448.71,231.38c-2.36-1.35-5.07-1.01-7.09,0-8.79,4.73-19.93,7.43-31.76,7.43-13.19,0-25.35-2.7-35.48-8.11-2.37-1.35-5.08-1.01-7.11,0-8.79,4.73-19.93,7.43-31.76,7.43-3.72-10.14-4.05-20.95,0-31.77,7.44,0,13.52-.67,18.25-2.7,1.68-.68,2.36-2.03,2.69-3.38l8.12-93.22c.33-2.03,2.36-3.72,4.72-3.38l22.54,5.66c2.36.33,3.72,2.36,3.37,4.73l-7.33,85.19c-.33,2.03.35,3.38,2.03,4.05,5.75,2.37,12.17,3.72,19.94,3.72s13.17-.68,18.24-2.71c1.69-.67,2.37-2.03,2.71-3.38l8.11-44.27c.35-2.03,2.37-3.71,4.73-3.38l21.96,3.72c2.37.34,3.72,2.37,3.39,4.73l-6.76,38.18c-.33,2.03.33,3.38,2.03,4.06,5.75,2.36,12.16,3.71,19.93,3.71,19.27,0,30.41-10.81,30.41-29.06,0-8.45-.68-19.94-2.36-33.79-.35-2.7,1.35-4.39,3.72-4.73l21.96-2.37c2.03-.34,4.05,1.35,4.39,3.38,2.03,13.18,3.39,26.69,3.39,36.15,0,37.51-24.33,62.18-61.5,62.18-13.17,0-25.35-2.71-35.48-8.11Z"/></svg></div>
+<p>A Bezalel student project by Anya Rubstein, December 2026. Proposed with Tech2Peace and the two Jerusalem YMCAs. Map data © OpenStreetMap contributors. Hebrew and Arabic texts need a check by native speakers; sign texts are drafts for review. <a href="#qr">QR codes for the signs</a>.</p>
+</div></footer>
+
+<script src="data.js"></script>
+<script src="photos.js"></script>
+<script src="qrcode.js"></script>
+<script src="loops.js"></script>
+<script src="i18n.js"></script>
+<script src="i18n-data.js"></script>
+<script src="i18n-signs.js"></script>
+<script src="run-i18n.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+let LANG='en';try{const l=localStorage.getItem('shalem-lang');if(l==='he'||l==='ar')LANG=l}catch(e){}
+const LI=()=>LANG==='he'?0:1;
+const T=s=>LANG==='en'||!TX[s]?s:TX[s][LI()];
+TF.en={km:'km',stopOf:(n,N,k)=>`Stop ${n} of ${N}, km ${k}`,signOf:(n,N,k)=>`Sign ${n} of ${N}, km ${k} on the loop`,secLine:(k,a,last)=>`${k} km, stop ${a} to ${last}`,stopN:n=>`stop ${n}`,match:(h,N)=>`${h} of ${N} signs match`,count:N=>`${N} signs, all written in full, with links to keep learning`,sign:(n,name)=>`Sign ${n}: ${name}`,loopLine:(k,st,lv,tm)=>`${k} km loop from ${st}. ${lv}. ${tm}.`,connected:x=>`Connected to ${x}. Your last run on the route was added: 21.3 km.`};
+const F=()=>TF[LANG];
+const nmS=t=>LANG==='en'?t.en:LANG==='he'?t.he:t.ar;
+const nm=t=>LANG==='en'?(t.full?t.title:t.en):nmS(t);
+const story=t=>LANG==='en'?t.story:STORY_T[t.n][LI()];
+const ST=t=>LANG!=='en'&&typeof SIGN_T!=='undefined'&&SIGN_T[t.n]&&SIGN_T[t.n][LANG];
+const evs=t=>ST(t)&&ST(t).tl?t.tl.map((e,i)=>ST(t).tl[i]?{...e,d:ST(t).tl[i][0],t:ST(t).tl[i][1]}:e):t.tl.map((e,i)=>LANG==='en'||t.tle||!EV_T[t.n]||!EV_T[t.n][i]?e:{...e,d:EV_T[t.n][i][LI()*2],t:EV_T[t.n][i][LI()*2+1]});
+const otherNames=t=>(LANG==='en'?[['he',t.he],['ar',t.ar]]:LANG==='he'?[['ar',t.ar],['en',t.en]]:[['he',t.he],['en',t.en]]).map(([l,x])=>`<span lang="${l}" dir="${l==='en'?'ltr':'rtl'}">${esc(x)}</span>`).join('');
+const STATIC=[];{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(!n.nodeValue.trim()||n.parentElement.closest('[lang]:not(html),script,style,#sign-view'))continue;STATIC.push([n,n.nodeValue])}}
+function applyStatic(){STATIC.forEach(([n,o])=>{const k=o.trim();n.nodeValue=LANG==='en'||!TX[k]?o:o.replace(k,TX[k][LI()])});
+$('q').placeholder=T('Try 1948, railway, spring, border');
+document.documentElement.lang=LANG;document.documentElement.dir=LANG==='en'?'ltr':'rtl';
+document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG))}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BASE={all:{src:'base-all-v3.jpg',n:31.805518554683438,s:31.733277251661814,w:35.119342803955085,e:35.25152206420899},city:{src:'base-city-v3.jpg',n:31.788521384834787,s:31.755685386137017,w:35.195474624633796,e:35.25555610656739}};
+const IW=1280,IH=822,merc=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360));
+const XY=(b,la,lo)=>[(lo-b.w)/(b.e-b.w)*IW,(merc(b.n)-merc(la))/(merc(b.n)-merc(b.s))*IH];
+const inB=(b,la,lo)=>la<b.n&&la>b.s&&lo>b.w&&lo<b.e;
+const LINE={};for(const k in BASE)LINE[k]=REAL.map(p=>XY(BASE[k],p[0],p[1]).map(n=>n.toFixed(1)).join(',')).join(' ');
+
+const RUNS=(()=>{const r=[];let s=0;for(let i=1;i<=REAL.length;i++){if(i===REAL.length||GR[i]!==GR[s]){r.push([s,Math.min(i,REAL.length-1),+GR[s]]);s=i}}return r})();
+const SW=[2.5,4,5.5,7.5];
+function steep(b,a,e,big){const pts=(s,t)=>REAL.slice(s,t+1).map(p=>XY(b,p[0],p[1]).map(n=>n.toFixed(1)).join(',')).join(' ');
+let o='',q='';
+for(const c of [0,1,2,3])RUNS.forEach(([s,t,k])=>{if(k!==c||t<a||s>e)return;const S=Math.max(s,a),E=Math.min(t,e);if(E<=S)return;const P=pts(S,E);o+=`<polyline points="${P}" fill="none" stroke="#22150D" stroke-width="${(SW[k]+3)*big}" stroke-linejoin="round" stroke-linecap="round"/>`;q+=`<polyline points="${P}" fill="none" stroke="#E64F18" stroke-width="${SW[k]*big}" stroke-linejoin="round" stroke-linecap="round"/>`});o+=q;
+return o}
+let ZK=1;
+function mapSVG(v,sel,label,sec){
+const b=BASE[v],big=(v==='all'?1.45:1.15)/ZK;
+let h;
+if(sec){const S=SECS[sec-1],a=SIGNS[S.a].at,e=S.b>=SIGNS.length?REAL.length-1:SIGNS[S.b].at;
+const pts=REAL.slice(a,e+1).map(p=>XY(b,p[0],p[1]).map(n=>n.toFixed(1)).join(',')).join(' ');
+h=`<polyline points="${LINE[v]}" fill="none" stroke="#F3E8DA" stroke-width="${3*big}" stroke-linejoin="round" stroke-linecap="round"/>`+steep(b,a,e,big);}
+else h=steep(b,0,REAL.length-1,big);
+SIGNS.forEach((t,i)=>{const [x,y]=XY(b,t.lat,t.lon);if(x<-20||y<-20||x>IW+20||y>IH+20)return;const on=i===sel,r=(on?17:13)*big,f=on?'#E64F18':'#22150D';
+h+=`<g class="stop" data-i="${i}">${t.memorial?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="${f}"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`}<text x="${x}" y="${y+5.5*big}" text-anchor="middle" font-size="${16*big}" fill="#F3E8DA" font-family="Ratzif,sans-serif">${i+1}</text></g>`});
+if(label&&sel>=0){const t=SIGNS[sel],[x,y]=XY(b,t.lat,t.lon),lw=nmS(t).length*10*big,an=x-lw/2<12?'start':x+lw/2>IW-12?'end':'middle';
+h+=`<text x="${an==='start'?Math.max(x-16,12):an==='end'?Math.min(x+16,IW-12):x}" y="${y-28*big}" text-anchor="${an}" font-size="${22*big}" fill="#22150D" stroke="#C2D6EA" stroke-width="6" paint-order="stroke" font-family="Ratzif,sans-serif">${esc(nmS(t))}</text>`}
+return h}
+const pickView=i=>inB(BASE.city,SIGNS[i].lat,SIGNS[i].lon)?'city':'all';
+
+/* hero */
+$('heroMap').innerHTML=`<img alt="" src="base-all-v3.jpg"><svg viewBox="0 0 1280 822" role="img" aria-label="Map of the 61 km Shalem loop through Jerusalem">${mapSVG('all',-1,false)}</svg>`;
+
+/* route */
+const SECS=[
+{name:'The seam line',a:0,b:5,v:'city',lvl:'Easy',for:'Run, ride or walk',note:'Paved streets and a promenade along the 1949 to 1967 line, from the YMCA to the Haas Promenade.'},
+{name:'The Old City and the holy hills',a:5,b:14,v:'city',lvl:'Moderate, with stairs and steep climbs',for:'Walk, or run early',note:'Silwan, Mount Zion, the four quarters and the Mount of Olives. Crowded by midday; lock bikes outside the walls.'},
+{name:'North of the walls',a:14,b:21,v:'all',lvl:'Easy to moderate',for:'Run, ride or walk',note:'From Damascus Gate past Sheikh Jarrah, Mandelbaum Gate, Mea Shearim and the market to Lifta.'},
+{name:'The villages and the hills',a:21,b:25,v:'all',lvl:'Hard, with the longest climbs',for:'Run, walk or mountain bike',note:'Forest trails from Lifta past Deir Yassin, Yad Vashem and Sataf to Ein Kerem. Carry plenty of water.'},
+{name:'The springs',a:25,b:29,v:'all',lvl:'Moderate',for:'Run, ride or walk',note:'Through the Kerem tunnel to the springs of Ein Haniya and Ein Lavan, then up to Malha.'},
+{name:'The railway home',a:29,b:34,v:'all',lvl:'Easy, mostly flat',for:'Run, ride or walk',note:'Beit Safafa, Katamon and Train Track Park, then Mamilla and back to the YMCA.'}];
+SECS.forEach(S=>{const k0=SIGNS[S.a].km,k1=S.b>=SIGNS.length?TOTAL:SIGNS[S.b].km;S.km=(k1-k0).toFixed(1)});
+let sec=0;
+let sel=0,view=null;
+try{const s=JSON.parse(localStorage.getItem('shalem-site')||'{}');if(s.sel>=0&&s.sel<SIGNS.length)sel=s.sel}catch(e){}
+const ZM={z:1,x:0,y:0,moved:false};
+function zApply(){const F=$('rF');if(!F)return;const w=F.clientWidth,hh_=F.clientHeight;ZM.x=Math.min(0,Math.max(w-w*ZM.z,ZM.x));ZM.y=Math.min(0,Math.max(hh_-hh_*ZM.z,ZM.y));$('rZ').style.transform=`translate(${ZM.x}px,${ZM.y}px) scale(${ZM.z})`}
+window.SHZ={get ZM(){return ZM},zTo:(...a)=>zTo(...a),zApply:()=>zApply(),BASE};
+let zT=0;function zTo(z,cx,cy){const F=$('rF'),r=F.getBoundingClientRect();z=Math.min(8,Math.max(1,z));if(cx==null){cx=r.width/2;cy=r.height/2}const k=z/ZM.z;ZM.x=cx-(cx-ZM.x)*k;ZM.y=cy-(cy-ZM.y)*k;ZM.z=z;zApply();clearTimeout(zT);zT=setTimeout(drawRoute,140)}
+function drawRoute(){
+const v='all';$('rImg').src=BASE[v].src;ZK=ZM.z;
+document.querySelectorAll('.views button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));
+$('rMap').innerHTML=mapSVG(v,sec?-1:sel,!sec,sec);ZK=1;
+$('rMap').querySelectorAll('.stop').forEach(g=>g.addEventListener('click',()=>pickStop(+g.dataset.i)));
+const t=SIGNS[sel];
+const sT=i=>LANG==='en'?[SECS[i].name,SECS[i].note,SECS[i].lvl,SECS[i].for]:SEC_T[i][LANG];
+if($('secs'))$('secs').innerHTML=SECS.map((S,i)=>`<li><button data-s="${i+1}" aria-pressed="${sec===i+1}"><span>${esc(sT(i)[0])}</span><span class="km">${S.km} ${F().km}</span></button></li>`).join('');
+($('secs')||document.createElement('i')).querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{sec=sec===+b.dataset.s?0:+b.dataset.s;view=null;drawRoute()}));
+if(sec){const S=SECS[sec-1],X=sT(sec-1),last=S.b>=SIGNS.length?T('back to the YMCA'):F().stopN(S.b+1);
+$('rCard').innerHTML=`<h3>${esc(X[0])}</h3><p>${F().secLine(S.km,S.a+1,last)}</p><p>${esc(X[1])}</p><p>${esc(X[2])}. ${esc(X[3])}.</p><button class="btn alt" style="align-self:start" id="secOff">${T('Show the whole loop')}</button>`;
+$('secOff').addEventListener('click',()=>{sec=0;view=null;drawRoute()});}
+else $('rCard').innerHTML=`<div class="cnav"><button class="cn" data-go="-1" aria-label="${esc(T('Previous stop'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>${t.n} / ${SIGNS.length}</span><button class="cn" data-go="1" aria-label="${esc(T('Next stop'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div><h3>${esc(nmS(t))}</h3><div class="names">${otherNames(t)}</div><p>${esc(story(t))}</p><p>${t.memorial?T('In memory.')+' ':''}${F().stopOf(t.n,SIGNS.length,t.km.toFixed(1))}</p><a class="btn alt" href="#sign-${t.n}" style="align-self:start">${T('Read the full sign')}</a>`;
+$('rList').innerHTML=SIGNS.map((s,i)=>`<li class="${s.memorial?'m':''}"><button data-i="${i}" ${i===sel?'aria-current="true"':''}><span class="n">${s.n}</span><span>${esc(nmS(s))}</span><span class="km">${s.km.toFixed(1)} ${F().km}</span></button></li>`).join('');
+$('rList').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>pickStop(+b.dataset.i)));
+$('rCard').querySelectorAll('.cn').forEach(b=>b.addEventListener('click',()=>pickStop((SIGNS.indexOf(t)+ +b.dataset.go+SIGNS.length)%SIGNS.length)));
+{const b=BASE[v],big=(v==='all'?1.45:1.15)/ZM.z,[x,y]=XY(b,SIGNS[0].lat,SIGNS[0].lon);let ex=`<circle cx="${x}" cy="${y}" r="${22*big}" fill="none" stroke="#22150D" stroke-width="${3*big}"/>`;
+ if(ME&&inB(b,ME[0],ME[1])){const[mx,my]=XY(b,ME[0],ME[1]);ex+=`<circle cx="${mx}" cy="${my}" r="${14*big}" fill="#E64F18" stroke="#22150D" stroke-width="${4*big}"/>`}
+ $('rMap').insertAdjacentHTML('beforeend',ex);if(NEARMODE)$('rMap').classList.add('tap');else $('rMap').classList.remove('tap')}
+const sw=(s)=>`<svg width="32" height="16" viewBox="0 0 32 16" aria-hidden="true">${s}</svg>`;
+$('rLeg').innerHTML=[[sw('<circle cx="8" cy="8" r="7" fill="#22150D"/>'),T('Stop')],[sw('<rect x="1" y="1" width="14" height="14" fill="#22150D"/>'),T('Memorial, a place where people were killed')],[sw('<circle cx="8" cy="8" r="5" fill="#E64F18" stroke="#22150D" stroke-width="2"/>'),T('You')]].filter((r,i)=>i<2||ME).map(r=>`<li>${r[0]}<span>${r[1]}</span></li>`).join('');
+}
+let ME=null,NEARMODE=false;
+const hav=(a,b,c,d)=>{const p=Math.PI/180,x=Math.sin((c-a)*p/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin((d-b)*p/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const AWAY={en:d=>`${d} km away`,he:d=>`במרחק ${d} ק״מ`,ar:d=>`على بعد ${d} كم`};
+function nearFrom(la,lo){ME=[la,lo];NEARMODE=false;
+ let bi=0,bd=1e9;SIGNS.forEach((t,i)=>{const d=hav(la,lo,t.lat,t.lon);if(d<bd){bd=d;bi=i}});
+ let li=0,ld=1e9;LOOPS.forEach((L,i)=>L.pts.forEach(p=>{const d=hav(la,lo,p[0],p[1]);if(d<ld){ld=d;li=i}}));
+ sel=bi;sec=0;view=null;drawRoute();const t=SIGNS[bi],L=LOOPS[li],ln=LANG==='en'?L.name:(LOOP_T[li]&&LOOP_T[li][LANG]?LOOP_T[li][LANG][0]:L.name);
+ $('rCard').innerHTML=`<h3>${T('Closest to you')}</h3><p><b>${t.n}. ${esc(nmS(t))}</b><br>${AWAY[LANG](bd.toFixed(1))}</p><a class="btn alt" style="align-self:start" href="#sign-${t.n}">${T('Read the full sign')}</a><p><b>${esc(ln)}</b>, ${L.km} ${F().km}<br>${AWAY[LANG](ld.toFixed(1))}</p><button class="btn alt" style="align-self:start" id="nearLoop">${T('See this loop')}</button>`;
+ $('nearLoop').onclick=()=>{const bt=document.querySelector(`#lsel button[data-l="${li}"]`);if(bt)bt.click();$('loops').scrollIntoView({behavior:'smooth'})}}
+function askTap(){NEARMODE=true;$('rMap').classList.add('tap');$('rCard').innerHTML=`<h3>${T('Find what\'s near me')}</h3><p>${T("Your location isn't available on this page. Tap the map where you are.")}</p>`}
+$('nearBtn').addEventListener('click',()=>{if(!navigator.geolocation){askTap();return}let done=false;const to=setTimeout(()=>{if(!done){done=true;askTap()}},6000);
+ try{navigator.geolocation.getCurrentPosition(p=>{if(done)return;done=true;clearTimeout(to);nearFrom(p.coords.latitude,p.coords.longitude)},()=>{if(done)return;done=true;clearTimeout(to);askTap()},{timeout:5000})}catch(e){done=true;clearTimeout(to);askTap()}});
+$('rMap').addEventListener('click',e=>{if(!NEARMODE)return;if(ZM.moved)return;const r=$('rMap').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*IW,y=(e.clientY-r.top)/r.height*IH,b=BASE.all;
+ const lo=b.w+x/IW*(b.e-b.w),m=merc(b.n)-y/IH*(merc(b.n)-merc(b.s)),la=(2*Math.atan(Math.exp(m))-Math.PI/2)*180/Math.PI;nearFrom(la,lo)});
+function pickStop(i){sel=i;sec=0;view=null;drawRoute();try{localStorage.setItem('shalem-site',JSON.stringify({sel}))}catch(e){}}
+document.querySelectorAll('.views button').forEach(x=>x.addEventListener('click',()=>{view=x.dataset.v;drawRoute()}));
+
+/* signs search */
+const norm=s=>String(s).toLowerCase();
+const hay=SIGNS.map(t=>norm([t.en,t.he,t.ar,t.tags,t.story,t.title||'',t.lead||'',(t.shared||[]).join(' '),(t.israeli||[]).join(' '),(t.palestinian||[]).join(' '),t.tl.map(e=>e.d+' '+e.t).join(' '),STORY_T[t.n].join(' '),(EV_T[t.n]||[]).flat().join(' '),(t.learn||[]).map(i=>i.t+' '+i.s+' '+i.a).join(' '),typeof SIGN_T!=='undefined'&&SIGN_T[t.n]?JSON.stringify(SIGN_T[t.n]):''].join(' ')));
+function listSigns(){
+const q=norm($('q').value.trim()),words=q.split(/\s+/).filter(Boolean);
+const hits=SIGNS.filter((t,i)=>words.every(w=>hay[i].includes(w)));
+$('qn').textContent=q?F().match(hits.length,SIGNS.length):F().count(SIGNS.length);
+$('sList').innerHTML=hits.map(t=>`<li class="${t.memorial?'m':''}"><a href="#sign-${t.n}"><span class="n">${t.n}</span><span><span class="t">${esc(nm(t))}</span><span class="s">${T(t.full?'Full sign, both perspectives':t.memorial?'Memorial, in research':'In research')}</span>${LANG==='en'?`<span class="k">${esc(t.tags)}</span>`:`<span class="k">${esc(story(t))}</span>`}</span></a></li>`).join('');
+}
+$('q').addEventListener('input',listSigns);
+
+/* sign page */
+const LK=[['watch','Watch'],['listen','Listen'],['testimony','Testimonies and interviews'],['read','Read'],['explore','Explore']];
+const VOICE={Israeli:'Israeli voice',Palestinian:'Palestinian voice',Armenian:'Armenian voice',joint:'Made by Israelis and Palestinians together',international:'Outside view',archive:'Archive from the time'};
+const learnHTML=t=>t.learn&&t.learn.length?`<section class="learn prose"><h2>${T('Keep learning')}</h2><p>${T('Films, podcasts, testimonies and reading about this place. Each one is marked with whose voice it is, so you can hear more than one side.')}</p>${LK.map(([k,l])=>{const g=t.learn.filter(i=>i.k===k);return g.length?`<div><h3>${T(l)}</h3><ul>${g.map(i=>`<li lang="en" dir="ltr"><a href="${esc(i.u)}" dir="auto">${esc(i.t)}</a><span class="src">${esc(i.s)}${LANG==='en'?`. ${esc(VOICE[i.v]||i.v)}`:''}</span>${LANG==='en'?'':`<span class="src" lang="${LANG}" dir="rtl" style="align-self:flex-start">${esc(T(VOICE[i.v]||i.v))}</span>`}<span>${esc(i.a)}</span></li>`).join('')}</ul></div>`:''}).join('')}</section>`:'';
+function signPage(n){
+const t=SIGNS[n-1];if(!t)return false;
+const v=pickView(n-1),b=BASE[v];
+const para=a=>(a||[]).map(p=>`<p>${esc(p)}</p>`).join('');
+const N=SIGNS.length,prev=SIGNS[(n-2+N)%N],next=SIGNS[n%N];
+const DR=(c,title,body,open,ll)=>`<section class="dr${open?' open':''}" data-c="${c}"><button class="dh" aria-expanded="${!!open}"><span>${title}</span></button><div class="dc prose" ${ll||''}><h2>${title}</h2>${body}</div></section>`;
+const tlHTML=t.tl.length?DR('tl',T('Timeline'),`<ol class="tl">${evs(t).map(e=>`<li><span class="d">${esc(e.d)}</span><span class="e"><span>${esc(e.t)}</span></span></li>`).join('')}</ol>`):'';
+let h=`<header class="sh"><div class="w"><div class="l"><div class="snav"><a href="#timeline" style="color:var(--white)">${T('Timeline')}</a><span class="arrows"><a class="arr" href="#sign-${prev.n}" aria-label="${esc(F().sign(prev.n,nmS(prev)))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="arr" href="#sign-${next.n}" aria-label="${esc(F().sign(next.n,nmS(next)))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></span></div><h1>${esc(nm(t))}</h1><p>${esc(ST(t)?ST(t).lead:LANG==='en'&&t.full?t.lead:story(t))}</p><p class="meta">${t.memorial?T('Memorial.')+' ':''}${F().signOf(t.n,SIGNS.length,t.km.toFixed(1))}</p></div><div class="r">${otherNames(t)}</div></div></header>
+<div class="body"><div class="w">
+<div class="media"><div class="frame"><img alt="" src="${b.src}"><svg viewBox="0 0 1280 822" role="img" aria-label="Map showing where ${esc(t.en)} is on the route">${mapSVG(v,n-1,true)}</svg></div>
+${(typeof PHOTOS!=='undefined'&&PHOTOS[t.n])?`<div class="photo has"><img class="pm" alt="${esc(PHOTOS[t.n][0][1])}" src="${PHOTOS[t.n][0][0]}"><p class="pc">${esc(PHOTOS[t.n][0][1])}</p><div class="pt">${PHOTOS[t.n].map((p,i)=>`<button aria-pressed="${i===0}" data-ph="${i}" aria-label="${esc(p[1])}"><img alt="" src="${p[0]}" loading="lazy"></button>`).join('')}</div></div>`:`<div class="photo"><p>${T('Archive photo to come. Find historic photos of this place here:')}</p><ul>${(t.photos||[[T("Search the Library of Congress"),'https://www.loc.gov/photos/?q='+encodeURIComponent(t.en.split(',')[0])],[T("Search Wikimedia Commons"),'https://commons.wikimedia.org/w/index.php?search='+encodeURIComponent(t.en.split(',')[0])]]).map(p=>`<li><a href="${esc(p[1])}">${esc(p[0])}</a></li>`).join('')}</ul></div>`}</div>`;
+if(t.full){
+const X=ST(t),src=X||t,ll=X?`lang="${LANG}"`:'lang="en" dir="ltr"';
+h+=`${LANG==='en'||X?'':`<section class="agree prose"><p lang="${LANG}">${T('The full text of this sign is in English for now. Hebrew and Arabic are coming soon.')}</p></section>`}<div class="drawers">${DR('bg',X?T('Background'):'Background',para(src.shared),true,ll)}${DR('il',X?T('The Israeli perspective'):'The Israeli perspective',para(src.israeli),false,ll)}${DR('pa',X?T('The Palestinian perspective'):'The Palestinian perspective',para(src.palestinian),false,ll)}${tlHTML}</div><section class="refs"><h2>${T('Sources and further reading')}</h2><ol>${t.refs.map(r=>`<li><a href="${esc(r[1])}">${esc(r[0])}</a></li>`).join('')}</ol></section>${learnHTML(t)}`;
+}else{
+h+=`<div class="drawers">${DR('bg',T('Background'),`<p>${T('The full Israeli and Palestinian accounts of this place are in research. Until then, here is what the route map says about it:')}</p><p>${esc(story(t))}</p>`,true)}${tlHTML}</div>`;
+}
+
+h+=`<nav class="pn" aria-label="Other signs"><a class="btn alt" href="#sign-${prev.n}">${esc(F().sign(prev.n,nmS(prev)))}</a><a class="btn" href="#sign-${next.n}">${esc(F().sign(next.n,nmS(next)))}</a></nav></div></div>`;
+$('sign-view').innerHTML=h;return true}
+
+/* community */
+const C={run:1284,ride:2316,walk:3907,km:118402};
+const fmt=n=>n.toLocaleString('en-US');
+const showC=()=>{$('cRun').textContent=fmt(C.run);$('cRide').textContent=fmt(C.ride);$('cWalk').textContent=fmt(C.walk);$('cKm').textContent=fmt(Math.round(C.km))};
+const feedEN=[['Someone ran the full loop','61 km','12 minutes ago'],['A group of 14 cycled from the First Station to Ein Kerem','17 km','1 hour ago'],['Someone walked the Old City section','3.6 km','2 hours ago'],['Two friends ran from Lifta to Beit Safafa','24 km','this morning']];
+let mine=0;const myLogs=[];
+const drawFeed=()=>{if(!$('feed'))return;const base=LANG==='en'?feedEN:FEED_T[LANG];const me=LANG==='en'?['You ran Damascus Gate to Ein Kerem','21.3 km','just now']:MYRUN_T[LANG];const f=myLogs.map(x=>[x[0],x[1],T('just now')]).concat(mine?[me]:[]).concat(base);$('feed').innerHTML=f.slice(0,5).map(f=>`<li>${esc(f[0])}, ${esc(f[1])}, ${esc(f[2])}</li>`).join('')};
+const groupsEN=[['Friday dawn run','Fridays 6:00 from the YMCA. Hebrew, Arabic and English. Mixed pairs, 10 km or the full loop.'],['Saturday ride','Saturdays 7:00 from the First Station. Old railway, springs and the Kerem tunnel, about 30 km.'],['Women run Jerusalem','Tuesdays 18:00. Shorter sections, all paces, Arabic and Hebrew speakers.'],['Walk and read','One sign at a time: a slow walk with readings from both perspectives, once a month.']];
+const joined=new Set(),joining=new Set();
+function drawGroups(){$('groups').innerHTML=(LANG==='en'?groupsEN:GROUPS_T[LANG]).map((g,i)=>`<li><h3>${esc(g[0])}</h3><p>${esc(g[1])}</p>${joined.has(i)?`<p>${T("You're in. The meeting point is sent in the group the evening before.")}</p>`:joining.has(i)?`<p>${T("You'll open the group chat in WhatsApp. Write in any language: the group uses Hebrew, Arabic and English.")}</p><a class="btn" data-open="${i}" href="https://www.whatsapp.com/" target="_blank" rel="noopener">${T('Open WhatsApp')}</a>`:`<button class="btn" type="button" data-wa="${i}">${T('Join on WhatsApp')}</button>`}</li>`).join('');
+document.querySelectorAll('[data-wa]').forEach(b=>b.addEventListener('click',()=>{joining.add(+b.dataset.wa);drawGroups()}));
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.open;joining.delete(i);joined.add(i);setTimeout(drawGroups,0)}))}
+const APPS={Strava:'https://www.strava.com/',Garmin:'https://connect.garmin.com/'};
+let conn='',cstep=0,capp='';
+function drawConn(){const m=$('cMsg'),f=CF[LANG],a=capp==='Garmin'?'Garmin Connect':capp;
+if(!cstep){m.innerHTML='';return}
+if(cstep===1)m.innerHTML=`<div class="flow"><h3>${esc(T('Connect '+capp))}</h3><p>${esc(f.ask(a))}</p><div class="btns"><a class="btn" id="cGo" href="${APPS[capp]}" target="_blank" rel="noopener">${esc(f.cont(a))}</a><button class="btn alt" id="cX">${T('Cancel')}</button></div></div>`;
+if(cstep===2)m.innerHTML=`<div class="flow"><h3>${esc(T('Connect '+capp))}</h3><p>${esc(f.back(a))}</p><div class="btns"><button class="btn" id="cOk">${T("I've allowed access")}</button><button class="btn alt" id="cX">${T('Cancel')}</button></div></div>`;
+if(cstep===3)m.innerHTML=`<div class="flow"><p>${esc(f.done(a))}</p><div class="btns"><button class="btn alt" id="cOff">${T('Disconnect')}</button></div></div>`;
+if($('cGo'))$('cGo').onclick=()=>{cstep=2;setTimeout(drawConn,0)};
+if($('cOk'))$('cOk').onclick=()=>{cstep=3;conn=capp;if(!mine){mine=1;C.run++;C.km+=21.3}showC();drawFeed();drawConn()};
+if($('cX'))$('cX').onclick=()=>{cstep=conn?3:0;capp=conn;drawConn()};
+if($('cOff'))$('cOff').onclick=()=>{conn='';capp='';cstep=0;if(mine){mine=0;C.run--;C.km-=21.3}showC();drawFeed();drawConn()}}
+function connect(name){capp=name;cstep=conn===name?3:1;drawConn();$('cMsg').scrollIntoView({block:'nearest'})}
+$('bStrava').addEventListener('click',()=>connect('Strava'));$('bGarmin').addEventListener('click',()=>connect('Garmin'));
+showC();
+const live=setInterval(()=>{const r=Math.random();if(r<.4){C.walk++;C.km+=4}else if(r<.7){C.run++;C.km+=10}else{C.ride++;C.km+=25}showC()},4000);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)clearInterval(live);
+
+
+/* timeline */
+const yearLabel=(y,e)=>y<0||y<1000&&/[^\d]/.test(e.d)?e.d:String(y);
+let tlMode='date';
+function drawTL(){
+const MO=['january','february','march','april','may','june','july','august','september','october','november','december'];
+const dkey=(y,d)=>{d=String(d).toLowerCase();y=Math.floor(y);if(/until|before|ancient|about/.test(d))return y;let m=MO.findIndex(x=>d.includes(x)),k=y+.001;if(m>=0){k+=(m+1)/13;const dd=d.match(/^(\d{1,2})\s/);if(dd)k+=dd[1]/420}else if(/to|and|late|end/.test(d))k+=.95;return k};
+const EVENTS=SIGNS.flatMap(t=>evs(t).map((e,i)=>({...e,n:t.n,name:nm(t),k:dkey(t.tl[i].y,t.tl[i].d)}))).sort((a,b)=>a.k-b.k);
+const per=tlMode==='trail'||innerHeight<760||innerWidth<600?2:3,cols=[];
+$('tlModes').innerHTML=[['date','Chronological order'],['trail','In order of the trail']].map(([k,l])=>`<button data-tlm="${k}" aria-pressed="${tlMode===k}">${T(l)}</button>`).join('');
+$('tlModes').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(tlMode===b.dataset.tlm)return;tlMode=b.dataset.tlm;drawTL();const S=$('timeline');scrollTo({top:S.getBoundingClientRect().top+scrollY-hh(),behavior:'instant'})});
+$('tl').classList.toggle('trail',tlMode==='trail');
+if(tlMode==='date'){
+EVENTS.forEach(e=>{const y=Math.floor(e.y),c=cols[cols.length-1];if(c&&c.y===y&&c.ev.length<per)c.ev.push(e);else cols.push({y,first:!c||c.y!==y,ev:[e]})});
+$('tl').innerHTML=cols.map(c=>{const lab=yearLabel(c.y,c.ev[0]);return`<li class="${c.first?'':'cont'}"><span class="yr">${c.first?esc(lab):''}</span><i></i>${c.ev.map(e=>`<a class="ev" href="#sign-${e.n}">${e.d!==lab?`<span>${esc(e.d)}</span>`:''}<span>${esc(e.t)}</span><span class="sl"><b class="sn${SIGNS[e.n-1]&&SIGNS[e.n-1].memorial?' m':''}">${e.n}</b><span>${esc(e.name)}</span></span></a>`).join('')}</li>`}).join('');
+}else{
+SIGNS.forEach(t=>{const ev=EVENTS.filter(e=>e.n===t.n);if(!ev.length)cols.push({t,first:true,ev:[]});for(let k=0;k<ev.length;k+=per)cols.push({t,first:k===0,ev:ev.slice(k,k+per)})});
+$('tl').innerHTML=cols.map(c=>`<li class="${c.first?'':'cont'}" data-n="${c.t.n}">${c.first?`<a class="yr tn" href="#sign-${c.t.n}"><b class="sn${c.t.memorial?' m':''}">${c.t.n}</b><span>${esc(nm(c.t))}</span></a>`:'<span class="yr tn"></span>'}<i class="el"></i>${c.ev.map(e=>`<a class="ev" href="#sign-${c.t.n}"><span>${esc(e.d)}</span><span>${esc(e.t)}</span></a>`).join('')}</li>`).join('')+'<svg class="prof" aria-hidden="true" direction="ltr"></svg>';
+terrain().then(drawProfile);
+}
+sizeTL()}
+let TER=null;
+function terrain(){if(!TER)TER=fetch('terrain.json').then(r=>r.json()).then(D=>{const b=atob(D.h),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);D.H=new Int16Array(u.buffer);return D});return TER}
+function eleAt(D,la,lo){const fx=(lo-D.w)/(D.e-D.w)*(D.gx-1),fy=(D.n-la)/(D.n-D.s)*(D.gy-1),x0=Math.max(0,Math.min(D.gx-2,Math.floor(fx))),y0=Math.max(0,Math.min(D.gy-2,Math.floor(fy))),tx=Math.min(1,Math.max(0,fx-x0)),ty=Math.min(1,Math.max(0,fy-y0)),H=D.H,g=D.gx;
+return (H[y0*g+x0]*(1-tx)+H[y0*g+x0+1]*tx)*(1-ty)+(H[(y0+1)*g+x0]*(1-tx)+H[(y0+1)*g+x0+1]*tx)*ty}
+function drawProfile(D){const ol=$('tl'),svg=ol.querySelector('.prof');if(!svg||tlMode!=='trail')return;
+const rtl=document.documentElement.dir==='rtl',lis=[...ol.querySelectorAll('li')],el=ol.querySelector('.el');if(!el)return;
+const edge=li=>rtl?li.offsetLeft+li.offsetWidth:li.offsetLeft,end=rtl?lis[lis.length-1].offsetLeft:lis[lis.length-1].offsetLeft+lis[lis.length-1].offsetWidth;
+const xs=SIGNS.map(t=>edge(lis.find(li=>+li.dataset.n===t.n&&!li.classList.contains('cont'))));
+const pts=[];for(let i=0;i<SIGNS.length;i++){const a=skm(SIGNS[i]),b=i<SIGNS.length-1?skm(SIGNS[i+1]):LOOPKM,xa=xs[i],xb=i<SIGNS.length-1?xs[i+1]:end,n=Math.max(4,Math.round(Math.abs(xb-xa)/8));
+ for(let k=0;k<n;k++){const f=k/n,q=ptAt(a+(b-a)*f);pts.push([xa+(xb-xa)*f,eleAt(D,q[0],q[1])])}}
+{const q=ptAt(LOOPKM-.001);pts.push([end,eleAt(D,q[0],q[1])])}
+const W=36,sm=pts.map((p,i)=>{let s=0,c=0;for(let k=Math.max(0,i-W);k<=Math.min(pts.length-1,i+W);k++){s+=pts[k][1];c++}return s/c});
+const sl=Math.min(...sm),sh=Math.max(...sm),dv=pts.map((p,i)=>p[1]-sm[i]),ld=dv.map((_,i)=>{let m=6;for(let k=Math.max(0,i-90);k<=Math.min(dv.length-1,i+90);k++)m=Math.max(m,Math.abs(dv[k]));return m}),ex=pts.map((p,i)=>.3*(sm[i]-sl)/(sh-sl||1)+.7*(dv[i]/ld[i]*.5+.5));pts.forEach((p,i)=>p[2]=ex[i]);
+const lo=Math.min(...ex),hi=Math.max(...ex),BH=el.offsetHeight,Y=v=>BH-8-(v-lo)/(hi-lo||1)*(BH-40);
+const exAt=e0=>{let bi=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.abs(p[1]-e0);if(d<bd){bd=d;bi=i}});return pts[bi][2]};
+svg.setAttribute('width',ol.scrollWidth);svg.setAttribute('height',BH);svg.style.top=el.offsetTop+'px';
+const mu={en:' m',he:' מ׳',ar:' م'}[LANG];
+const PP=pts.map(p=>p[0].toFixed(1)+','+Y(p[2]).toFixed(1)).join(' ');svg.innerHTML=`<polyline points="${PP}" fill="none" stroke="#22150D" stroke-width="3" stroke-linejoin="round"/>`+SIGNS.map((t,i)=>{const q=ptAt(skm(t)),e=eleAt(D,q[0],q[1]),yy=Y(pts.reduce((b,p)=>Math.abs(p[0]-xs[i])<Math.abs(b[0]-xs[i])?p:b)[2]);return`<circle cx="${xs[i]}" cy="${yy.toFixed(1)}" r="4.5" fill="#22150D"/><text x="${xs[i]+(rtl?-10:10)}" y="${(yy-10).toFixed(1)}" text-anchor="${rtl?'end':'start'}" font-size="16" fill="#22150D">${Math.round(e)}${mu}</text>`}).join('')}
+const hh=()=>document.querySelector('.top').offsetHeight;
+function sizeTL(){document.documentElement.style.setProperty('--hh',hh()+'px')}
+function tlQ(){const S=$('timeline'),P=$('tlPin');return Math.min(1,Math.max(0,(hh()-S.getBoundingClientRect().top)/Math.max(1,S.offsetHeight-P.offsetHeight)))}
+function moveTL(){}
+addEventListener('scroll',moveTL,{passive:true});
+let tlW=innerWidth,tlH=innerHeight;addEventListener('resize',()=>{if(innerWidth!==tlW||Math.abs(innerHeight-tlH)>120){tlW=innerWidth;tlH=innerHeight;drawTL()}else sizeTL()});
+$('tl').addEventListener('focusin',e=>{const li=e.target.closest('li');if(li)li.scrollIntoView({block:'nearest',inline:'nearest'})});
+/* loops */
+const LOOPS=[
+{name:'Around the walls',km:4.9,lvl:'Moderate',start:'Jaffa Gate',v:'city',time:'About 30 minutes running, 1 hour 15 minutes walking',
+ stops:[12,11,7,8,9,15,14],
+ pts:[[31.7766,35.2276],[31.7717,35.2291],[31.7716,35.2340],[31.7794,35.2395],[31.7808,35.2370],[31.7817,35.2303],[31.7795,35.2276],[31.7766,35.2276]],
+ about:'A loop around the walls Suleiman the Magnificent built in the 1530s, past seven of the city\'s gates. You pass Mount Zion, look down into Silwan, cross the Kidron Valley below the Mount of Olives and come back past Damascus Gate.',
+ hard:'Cobbles and a steep drop into the Kidron Valley, then a steady climb up to Lions Gate. Crowded after 9:00 and on Friday at midday.'},
+{name:'The seam line',km:9.1,lvl:'Moderate',start:'Jerusalem International YMCA',v:'city',time:'About 55 minutes running, 2 hours walking',
+ stops:[1,2,3,4,5,6,7,12,34],
+ pts:[[31.7744,35.2223],[31.7672,35.2252],[31.7655,35.2317],[31.7556,35.2301],[31.7736,35.2358],[31.7717,35.2291],[31.7781,35.2243],[31.7744,35.2223]],
+ about:'Along the line that split the city from 1949 to 1967: Abu Tor, where the border ran down the street, the view from the Haas Promenade, Silwan and Mount Zion, and back past Mamilla. Two memorials on the way, the King David Hotel and the Haas Promenade.',
+ hard:'One long climb up to the Haas Promenade, a steep descent into the Silwan valley and a climb back up to Mount Zion.'},
+{name:'East and west',km:20.2,lvl:'Moderate to hard',start:'Jerusalem International YMCA',v:'all',time:'About 2 hours running, 4 hours 30 minutes walking',
+ stops:[1,7,8,15,17,19,20,22,23],
+ pts:[[31.7744,35.2223],[31.7736,35.2358],[31.7779,35.2437],[31.7817,35.2303],[31.7926,35.2312],[31.7870,35.2205],[31.7850,35.2125],[31.7952,35.1962],[31.7858,35.1780],[31.7744,35.2223]],
+ about:'A loop through both halves of the city: Silwan and the Mount of Olives, Damascus Gate and Sheikh Jarrah in the east, Mea Shearim and the market in the west, then Lifta and Deir Yassin, where the war of 1948 emptied two villages.',
+ hard:'The climb up the Mount of Olives, then the drop into the Lifta valley and the long climb out to Deir Yassin.'},
+{name:'The springs',km:24.3,lvl:'Moderate',start:'The First Station',v:'all',time:'About 2 hours 30 minutes running, 5 hours 30 minutes walking',
+ stops:[3,33,32,31,30,29,28,27,26],
+ pts:[[31.7672,35.2252],[31.7618,35.2190],[31.7617,35.2073],[31.7489,35.1999],[31.7510,35.1899],[31.7476,35.1611],[31.7441,35.1503],[31.7520,35.1594],[31.7685,35.1622],[31.7672,35.2252]],
+ about:'Along the old railway to Katamon and Beit Safafa, the village split by a fence until 1967, then out to Malha and down the Refaim valley to the springs of Ein Lavan and Ein Haniya, through the Kerem tunnel to Ein Kerem.',
+ hard:'Mostly flat railway path and valley trails, with one long climb at the end, from Ein Kerem back up into the city.'},
+{name:'Hills and villages',km:27.8,lvl:'Hard',start:'Jerusalem International YMCA',v:'all',time:'About 3 hours running, 6 hours 30 minutes walking',
+ stops:[1,20,22,23,25,26],
+ pts:[[31.7744,35.2223],[31.7850,35.2125],[31.7952,35.1962],[31.7858,35.1780],[31.7691,35.1271],[31.7685,35.1622],[31.7744,35.2223]],
+ about:'Out through the market to the villages of 1948: Lifta, Deir Yassin and Sataf, with its terraces and springs, then Ein Kerem, before the long way back into the city.',
+ hard:'The hardest loop: forest trails, steep terraces at Sataf and the biggest climbs on the route. Carry at least 2 litres of water.'}];
+let loop=0;
+function loopSVG(L){const b=BASE[L.v],big=L.v==='all'?1.45:1.15;
+let h=`<polyline points="${LINE[L.v]}" fill="none" stroke="#fff" stroke-width="${3*big}" stroke-linejoin="round" stroke-linecap="round"/>`;
+h+=`<polyline points="${LOOPGEO[LOOPS.indexOf(L)].map(p=>XY(b,p[0],p[1]).map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#E64F18" stroke-width="${5*big}" stroke-linejoin="round" stroke-linecap="round"/>`;
+L.stops.forEach(n=>{const t=SIGNS[n-1],[x,y]=XY(b,t.lat,t.lon),r=13*big;h+=t.memorial?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="#22150D"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="#22150D"/>`;h+=`<text x="${x}" y="${y+5.5*big}" text-anchor="middle" font-size="${16*big}" fill="#F3E8DA" font-family="Ratzif,sans-serif">${n}</text>`});
+return h}
+const lT=i=>LANG==='en'?[LOOPS[i].name,LOOPS[i].start,LOOPS[i].lvl,LOOPS[i].time,LOOPS[i].about,LOOPS[i].hard]:LOOP_T[i][LANG];
+function drawLoops(){
+$('lsel').innerHTML=LOOPS.map((L,i)=>`<li><button data-l="${i}" aria-pressed="${i===loop}"><span>${esc(lT(i)[0])}</span><span class="km">${L.km} ${F().km}</span></button></li>`).join('');
+$('lsel').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{loop=+b.dataset.l;drawLoops()}));
+const L=LOOPS[loop];
+$('ldet').innerHTML=`<div class="frame"><img alt="" src="${BASE[L.v].src}"><svg viewBox="0 0 1280 822" role="img" aria-label="${esc(lT(loop)[0])}">${loopSVG(L)}</svg></div>
+<h3 style="font-size:32px">${esc(lT(loop)[0])}</h3>
+<p>${esc(F().loopLine(L.km,lT(loop)[1],lT(loop)[2],lT(loop)[3]))}</p>
+<p>${esc(lT(loop)[4])}</p><p>${esc(lT(loop)[5])}</p>
+<ul class="chips">${L.stops.map(n=>`<li><a href="#sign-${n}">${n}. ${esc(nmS(SIGNS[n-1]))}</a></li>`).join('')}</ul>`}
+/* partners */
+const PARTNERS=[
+['Owner and hosts',['Tech2Peace','Jerusalem International YMCA','East Jerusalem YMCA']],
+['Dialogue and joint organisations',['Women Wage Peace','A Land for All','Geneva Initiative','Willy Brandt Center Jerusalem','Jerusalem Intercultural Center','Good Neighbors Abu Tor / al-Thuri','ALLMEP']],
+['Sport',['Right to Movement','PeacePlayers Middle East','Hapoel Katamon Jerusalem','Team of Equals']],
+['History, land and water',['Emek Shaveh','Ir Amim','EcoPeace Middle East']],
+['Possible funders',['Heinrich Böll Stiftung','Friedrich-Ebert-Stiftung','Anna Lindh Foundation','EU Peacebuilding Initiative']]];
+const LOGOS={'Tech2Peace':'logos/tech2peace.svg','Jerusalem International YMCA':'logos/jiymca.png','East Jerusalem YMCA':'logos/ejymca.png','ALLMEP':'logos/allmep.png','Women Wage Peace':'logos/wwp.png','Emek Shaveh':'logos/emekshaveh.png','Ir Amim':'logos/iramim.png'};
+const drawPartners=()=>$('pgroups').innerHTML=`<ul class="logos" style="--lc:${Math.ceil(PARTNERS.flatMap(g=>g[1]).filter(p=>LOGOS[p]).length/2)}">${PARTNERS.flatMap(g=>g[1]).filter(p=>LOGOS[p]).map(p=>`<li><img src="${LOGOS[p]}" alt="${esc(p)}"></li>`).join('')}</ul>`;
+
+/* qr codes */
+const signURL=n=>location.href.split('#')[0]+'#sign-'+n;
+function qrSVG(n){const q=qrcode(0,'M');q.addData(signURL(n));q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true}).replace(/fill="black"/g,'fill="#22150D"').replace(/<rect([^>]*?)fill="white"/,'<rect$1fill="#F3E8DA"')}
+function qrSheet(){
+$('sign-view').innerHTML=`<header class="sh"><div class="w"><div class="l"><a href="#timeline" style="color:var(--white)">${T('Timeline')}</a><h1>${T('QR codes for the signs')}</h1><p>${T("Each code opens that sign on this website. Print this page, or download one code at a time from its sign page. The codes point to this page's current address, so make them again once the site has its final address.")}</p></div></div></header>
+<div class="body"><div class="w"><ol class="qrs">${SIGNS.map(t=>`<li><div class="qr">${qrSVG(t.n)}</div><span>${esc(F().sign(t.n,nm(t)))}</span></li>`).join('')}</ol></div></div>`;return true}
+let DL=null;try{window.claude&&claude.use('downloads').then(d=>{DL=d;document.querySelectorAll('[data-qrdl]').forEach(b=>b.hidden=!DL)}).catch(()=>{})}catch(e){}
+function qrBlock(t){const svg=qrSVG(t.n);
+setTimeout(()=>{const b=document.querySelector('[data-qrdl]');if(!b)return;b.hidden=!DL;b.addEventListener('click',async()=>{try{await DL.save({filename:`shalem-sign-${t.n}.svg`,data:svg})}catch(e){}})},0);
+return `<section class="refs"><h2>${T('QR code for this sign')}</h2><div class="qr" style="width:160px">${svg}</div><button class="btn alt" data-qrdl hidden style="align-self:start">${T('Download the QR code')}</button><p><a href="#qr">${T('All QR codes')}</a></p></section>`}
+
+/* run mode (#run) */
+const RK=(()=>{const p=Math.PI/180,c=[0];for(let i=1;i<REAL.length;i++){const a=REAL[i-1],b=REAL[i],d=Math.sin((b[0]-a[0])*p/2)**2+Math.cos(a[0]*p)*Math.cos(b[0]*p)*Math.sin((b[1]-a[1])*p/2)**2;c.push(c[i-1]+12742*Math.asin(Math.sqrt(d)))}const k=TOTAL/c[c.length-1];return c.map(x=>x*k)})();
+const LOOPKM=RK[RK.length-1];
+const skm=t=>RK[t.at];
+const wrap=k=>((k%LOOPKM)+LOOPKM)%LOOPKM;
+const rel=(k,a)=>wrap(k-a);
+function ptAt(k){k=wrap(k);let i=1;while(i<RK.length-1&&RK[i]<k)i++;const a=REAL[i-1],b=REAL[i],f=Math.min(1,Math.max(0,(k-RK[i-1])/((RK[i]-RK[i-1])||1)));return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}
+function planPts(a,len){const mid=RK.map((k,i)=>[rel(k,a),i]).filter(x=>x[0]>0&&x[0]<len).sort((x,y)=>x[0]-y[0]);return[[0,ptAt(a)],...mid.map(x=>[x[0],REAL[x[1]]]),[len,ptAt(a+len)]]}
+const PACE={run:6,ride:3,walk:12};
+const RF_=()=>RF[LANG];
+const kmS=k=>(Math.round(k*10)/10).toFixed(1);
+const tomorrow=()=>{const d=new Date();d.setDate(d.getDate()+1);return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let RP={mode:'run',by:'dist',start:0,dist:10,picks:[],date:'',time:'07:00',note:''};
+try{const s=JSON.parse(localStorage.getItem('shalem-run')||'{}');for(const k in RP)if(k in s)RP[k]=s[k]}catch(e){}
+if(!RP.date||RP.date<tomorrow())RP.date=tomorrow();
+const saveRP=()=>{try{localStorage.setItem('shalem-run',JSON.stringify(RP))}catch(e){}};
+function curPlan(){
+if(RP.by==='sights'){if(!RP.picks.length)return null;const ks=RP.picks.map(n=>skm(SIGNS[n-1])).sort((x,y)=>x-y);
+ if(ks.length===1)return{a:wrap(ks[0]-1),len:2};
+ let gi=0,g=-1;ks.forEach((k,i)=>{const gap=rel(ks[(i+1)%ks.length],k);if(gap>g){g=gap;gi=i}});return{a:ks[(gi+1)%ks.length],len:LOOPKM-g}}
+return{a:skm(SIGNS[RP.start]),len:Math.min(RP.dist,LOOPKM)}}
+const planSigns=P=>SIGNS.filter(t=>rel(skm(t),P.a)<=P.len+.005).sort((x,y)=>rel(skm(x),P.a)-rel(skm(y),P.a));
+const planEnds=P=>{const S=planSigns(P);return[S[0]||SIGNS[0],S[S.length-1]||SIGNS[0]]};
+const ptsStr=(b,pts)=>pts.map(p=>XY(b,p[1][0],p[1][1]).map(n=>n.toFixed(1)).join(',')).join(' ');
+function runSVG(P,done,pos){
+const pts=planPts(P.a,P.len),v=pts.every(p=>inB(BASE.city,p[1][0],p[1][1]))?'city':'all',b=BASE[v],big=v==='all'?1.45:1.15;
+let h='';
+if(done==null)h+=`<polyline points="${LINE[v]}" fill="none" stroke="#fff" stroke-width="${4*big}" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${ptsStr(b,pts)}" fill="none" stroke="#E64F18" stroke-width="${6*big}" stroke-linejoin="round" stroke-linecap="round"/>`;
+else{const dp=pts.filter(p=>p[0]<=done).concat([[done,ptAt(P.a+done)]]);
+h+=`<polyline points="${ptsStr(b,pts)}" fill="none" stroke="#fff" stroke-width="${6*big}" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${ptsStr(b,dp)}" fill="none" stroke="#E64F18" stroke-width="${6*big}" stroke-linejoin="round" stroke-linecap="round"/>`}
+planSigns(P).forEach(t=>{const [x,y]=XY(b,t.lat,t.lon),r=13*big,f=done!=null&&rel(skm(t),P.a)<=done?'#E64F18':'#22150D';
+h+=t.memorial?`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="${f}"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;h+=`<text x="${x}" y="${y+5.5*big}" text-anchor="middle" font-size="${16*big}" fill="#F3E8DA" font-family="Ratzif,sans-serif">${t.n}</text>`});
+if(pos){const [x,y]=XY(b,pos[0],pos[1]);h+=`<circle cx="${x}" cy="${y}" r="${10*big}" fill="#22150D"/>`}
+return{v,h}}
+let TTS=null;try{window.claude&&claude.use('tts').then(t=>{TTS=t}).catch(()=>{})}catch(e){}
+const canSay=()=>!!(TTS||window.speechSynthesis);
+async function say(lines){lines=lines.filter(Boolean);try{if(TTS){await TTS.speak(lines.map(text=>({text:text.slice(0,1990),language:LANG})))}else if(window.speechSynthesis){speechSynthesis.cancel();lines.forEach(x=>{const u=new SpeechSynthesisUtterance(x);u.lang=LANG==='he'?'he-IL':LANG==='ar'?'ar':'en-GB';speechSynthesis.speak(u)})}}catch(e){}}
+const hush=()=>{try{TTS&&TTS.stop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
+let RUN=null,POP=null;
+const signText=t=>{const X=ST(t)||(LANG==='en'?t:null);return{lead:X&&X.lead?X.lead:(LANG==='en'&&t.lead?t.lead:story(t)),shared:X?X.shared||[]:[],israeli:X?X.israeli||[]:[],palestinian:X?X.palestinian||[]:[]}};
+function runPage(){
+const v=$('sign-view');
+v.innerHTML=`<header class="sh"><div class="w"><div class="l"><div class="snav"><a href="#home" style="color:var(--white)">${T('Back to the site')}</a></div><h1>${T('Run mode')}</h1><p>${T('Plan a run, a ride or a walk on Shalem and start it. The signs come up as you pass them: listen to each one, or stop and read it.')}</p></div></div></header><div class="body run"><div class="w" id="runBody"></div></div><div id="runPop"></div>`;
+drawRun();return true}
+function drawRun(){const B=$('runBody');if(!B)return;
+if(RUN&&!RUN.fin)return drawRunning();
+if(RUN&&RUN.fin)return drawDone();
+const P=curPlan(),S=P?planSigns(P):[],m=RF_();
+const seg=(name,opts,cur)=>`<div class="seg" role="group">${opts.map(([k,l])=>`<button data-${name}="${k}" aria-pressed="${cur===k}">${T(l)}</button>`).join('')}</div>`;
+let plan='';
+if(P){const [a,b]=planEnds(P),mapo=runSVG(P,null);
+plan=`<div class="frame"><img alt="" src="${BASE[mapo.v].src}"><svg viewBox="0 0 1280 822" role="img" aria-label="${esc(T('Run mode'))}">${mapo.h}</svg></div>
+<div class="card"><h3>${esc(nmS(a))} ${LANG==='en'?'→':'←'} ${esc(nmS(b))}</h3><p>${esc(m.plan(kmS(P.len),m.dur(P.len*PACE[RP.mode]),S.length))}</p><ul class="chips">${S.map(t=>`<li><a href="#sign-${t.n}">${t.n}. ${esc(nmS(t))}</a></li>`).join('')}</ul><div class="btns"><button class="btn alt" id="goRun">${T('Start')}</button><button class="btn alt" id="goInv" aria-expanded="${!!RP.inv}">${T('Invite people')}</button></div></div>
+${RP.inv?invHTML(P):''}`}
+else plan=`<div class="card"><p>${T('Choose at least one place.')}</p></div>`;
+B.innerHTML=`<div class="pl"><h2>${T('How are you going?')}</h2>${seg('mode',[['run','Running'],['ride','Cycling'],['walk','Walking']],RP.mode)}
+<h2>${T('Plan by')}</h2>${seg('by',[['dist','Distance'],['sights','What you want to see']],RP.by)}
+${RP.by==='dist'?`<label class="fld"><span>${T('Start at')}</span><select id="rStart">${SIGNS.map((t,i)=>`<option value="${i}" ${i===RP.start?'selected':''}>${t.n}. ${esc(nmS(t))}</option>`).join('')}</select></label>
+<div class="fld"><span id="distL">${T('How far?')} ${kmS(Math.min(RP.dist,LOOPKM))} ${m.km}</span><input type="range" id="rDist" min="2" max="${Math.floor(LOOPKM)}" step="1" value="${Math.min(RP.dist,Math.floor(LOOPKM))}" aria-labelledby="distL"><div class="seg">${[5,10,21,30,42].map(k=>`<button data-dist="${k}" aria-pressed="${RP.dist===k}">${k} ${m.km}</button>`).join('')}<button data-dist="${Math.floor(LOOPKM)}" aria-pressed="${RP.dist>=Math.floor(LOOPKM)}">${Math.floor(LOOPKM)} ${m.km}</button></div></div>`
+:`<p>${T('Pick the places you want to pass. The plan joins them along the loop the shortest way.')}</p><div class="seg picks">${SIGNS.map(t=>`<button data-pick="${t.n}" aria-pressed="${RP.picks.includes(t.n)}">${t.n}. ${esc(nmS(t))}</button>`).join('')}</div>`}
+</div><div class="pr">${plan}</div>`;
+B.querySelectorAll('[data-mode]').forEach(x=>x.onclick=()=>{RP.mode=x.dataset.mode;saveRP();drawRun()});
+B.querySelectorAll('[data-by]').forEach(x=>x.onclick=()=>{RP.by=x.dataset.by;saveRP();drawRun()});
+B.querySelectorAll('[data-dist]').forEach(x=>x.onclick=()=>{RP.dist=+x.dataset.dist;saveRP();drawRun()});
+B.querySelectorAll('[data-pick]').forEach(x=>x.onclick=()=>{const n=+x.dataset.pick;RP.picks=RP.picks.includes(n)?RP.picks.filter(k=>k!==n):RP.picks.concat(n);saveRP();drawRun()});
+if($('rStart'))$('rStart').onchange=e=>{RP.start=+e.target.value;saveRP();drawRun()};
+if($('rDist'))$('rDist').onchange=e=>{RP.dist=+e.target.value;saveRP();drawRun()};
+if($('rDist'))$('rDist').oninput=e=>{$('distL').textContent=`${T('How far?')} ${e.target.value} ${m.km}`};
+if($('goRun'))$('goRun').onclick=()=>startRun(P);
+if($('goInv'))$('goInv').onclick=()=>{RP.inv=!RP.inv;drawRun();if(RP.inv)$('inv')&&$('inv').scrollIntoView({block:'nearest'})};
+if(RP.inv&&P)bindInv(P)}
+/* invites */
+const locale=()=>LANG==='he'?'he-IL':LANG==='ar'?'ar-u-nu-latn':'en-GB';
+function invText(P){const m=RF_(),[a,b]=planEnds(P),d=new Date(RP.date+'T12:00');const ds=isNaN(d)?RP.date:d.toLocaleDateString(locale(),{weekday:'long',day:'numeric',month:'long'});
+return m.invite(m.mode[RP.mode],kmS(P.len),nmS(a),nmS(b),ds,RP.time,RP.note.trim())}
+const invHTML=P=>`<div class="card inv" id="inv"><h3>${T('Invite people to join')}</h3>
+<div class="row"><label class="fld"><span>${T('Date')}</span><input type="date" id="iDate" value="${esc(RP.date)}"></label><label class="fld"><span>${T('Time')}</span><input type="time" id="iTime" value="${esc(RP.time)}"></label></div>
+<label class="fld"><span>${T('Note for the group')}</span><input type="text" id="iNote" value="${esc(RP.note)}" maxlength="200"></label>
+<p id="iText">${esc(invText(P))}</p>
+<div class="btns"><button class="btn alt" id="iCopy">${T('Copy the invite')}</button><a class="btn alt" id="iWa" href="https://wa.me/?text=${encodeURIComponent(invText(P)+' '+location.href.split('#')[0]+'#run')}">${T('Send on WhatsApp')}</a><button class="btn alt" id="iCal" ${DL?'':'hidden'}>${T('Add to calendar')}</button></div></div>`;
+function bindInv(P){
+const up=()=>{$('iText').textContent=invText(P);$('iWa').href='https://wa.me/?text='+encodeURIComponent(invText(P)+' '+location.href.split('#')[0]+'#run');saveRP()};
+$('iDate').oninput=e=>{RP.date=e.target.value;up()};$('iTime').oninput=e=>{RP.time=e.target.value;up()};$('iNote').oninput=e=>{RP.note=e.target.value;up()};
+$('iCopy').onclick=async()=>{try{await navigator.clipboard.writeText(invText(P));$('iCopy').textContent=T('Copied')}catch(e){}};
+$('iCal').onclick=async()=>{const m=RF_(),[a]=planEnds(P),st=(RP.date||tomorrow()).replace(/-/g,'')+'T'+(RP.time||'07:00').replace(':','')+'00',s=new Date(RP.date+'T'+RP.time),e=new Date(s.getTime()+P.len*PACE[RP.mode]*60000),f=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}T${String(d.getHours()).padStart(2,'0')}${String(d.getMinutes()).padStart(2,'0')}00`,x=s=>String(s).replace(/[\\;,]/g,c=>'\\'+c).replace(/\n/g,'\\n');
+const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Shalem//Run mode//EN','BEGIN:VEVENT','UID:'+Date.now()+'@shalem','DTSTAMP:'+f(new Date()),'DTSTART:'+(isNaN(s)?st:f(s)),'DTEND:'+(isNaN(e)?st:f(e)),'SUMMARY:'+x(m.title(m.mode[RP.mode],kmS(P.len))),'DESCRIPTION:'+x(invText(P)),'LOCATION:'+x(nmS(a)),`GEO:${a.lat};${a.lon}`,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+try{await DL.save({filename:'shalem-run.ics',data:ics})}catch(e){}}}
+/* running */
+function startRun(P){hush();LOG=null;scrollTo(0,0);RUN={P,done:0,secs:0,paused:false,fin:false,seen:new Set(),mode:'locating',pos:ptAt(P.a),last:Date.now()};
+drawRun();
+const sim=()=>{if(!RUN||RUN.mode==='sim')return;if(RUN.watch!=null)try{navigator.geolocation.clearWatch(RUN.watch)}catch(e){}RUN.mode='sim';drawRunning()};
+try{if(!navigator.geolocation)throw 0;RUN.watch=navigator.geolocation.watchPosition(p=>{if(!RUN||RUN.mode==='sim')return;RUN.mode='gps';gpsStep(p.coords.latitude,p.coords.longitude)},sim,{enableHighAccuracy:true,timeout:8000,maximumAge:5000});setTimeout(()=>{if(RUN&&RUN.mode==='locating')sim()},9000)}catch(e){sim()}
+RUN.timer=setInterval(tick,100)}
+function gpsStep(la,lo){const pts=planPts(RUN.P.a,RUN.P.len);let best=1e9,bk=RUN.done;pts.forEach(p=>{const d=Math.hypot((p[1][0]-la)*111,(p[1][1]-lo)*94.6);if(d<best&&p[0]>=RUN.done-.3){best=d;bk=p[0]}});RUN.pos=[la,lo];if(best<.15)RUN.done=Math.max(RUN.done,bk);check()}
+function tick(){if(!RUN||RUN.fin)return;const now=Date.now(),dt=(now-RUN.last)/1000;RUN.last=now;if(RUN.paused||RUN.mode==='locating')return;
+if(RUN.mode==='sim'){const step=Math.max(RUN.P.len/400,.01);RUN.done=Math.min(RUN.P.len,RUN.done+step);RUN.secs=RUN.done*PACE[RP.mode]*60;RUN.pos=ptAt(RUN.P.a+RUN.done)}else RUN.secs+=dt;
+check();stats()}
+function check(){planSigns(RUN.P).forEach(t=>{if(!RUN.seen.has(t.n)&&rel(skm(t),RUN.P.a)<=RUN.done+.01){RUN.seen.add(t.n);if(!POP)openPop(t)}});
+if(RUN.done>=RUN.P.len-.01&&!POP){RUN.done=RUN.P.len;endRun()}}
+const clock=s=>{s=Math.round(s);const h=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;return(h?h+':'+String(mm).padStart(2,'0'):mm)+':'+String(ss).padStart(2,'0')};
+let lastMap=0;
+function stats(){if(!$('sKm'))return;const m=RF_();$('sKm').textContent=`${kmS(RUN.done)} ${m.km}`;$('sT').textContent=clock(RUN.secs);$('sP').textContent=RUN.done>.05?m.pace(RUN.secs/60/RUN.done):'-';
+const n=Date.now();if(n-lastMap>400){lastMap=n;const o=runSVG(RUN.P,RUN.done,RUN.pos);$('rmImg').src=BASE[o.v].src;$('rmSvg').innerHTML=o.h}}
+function drawRunning(){const B=$('runBody');if(!B)return;const m=RF_();
+B.innerHTML=`<div class="pl"><div class="stats"><div><span>${T('Distance')}</span><b id="sKm"></b></div><div><span>${T('Time so far')}</span><b id="sT"></b></div><div><span>${T('Pace')}</span><b id="sP"></b></div></div>
+<p class="note">${RUN.mode==='locating'?T('Finding your location'):RUN.mode==='sim'?T('Your location is off here, so the map moves along the route for you.'):T('Following your GPS.')}</p>
+<div class="btns"><button class="btn" id="rPause">${RUN.paused?T('Keep going'):T('Pause')}</button><button class="btn alt2" id="rEnd">${T('Finish')}</button></div></div><div class="pr"><div class="frame"><img id="rmImg" alt=""><svg id="rmSvg" viewBox="0 0 1280 822" role="img" aria-label="${esc(T('Run mode'))}"></svg></div></div>`;
+lastMap=0;stats();
+$('rPause').onclick=()=>{RUN.paused=!RUN.paused;$('rPause').textContent=RUN.paused?T('Keep going'):T('Pause')};
+$('rEnd').onclick=endRun;
+if(POP)drawPop()}
+function endRun(){if(!RUN)return;clearInterval(RUN.timer);if(RUN.watch!=null)try{navigator.geolocation.clearWatch(RUN.watch)}catch(e){}RUN.fin=true;closePop();drawRun()}
+let LOG=null;
+const FEELS=[['great','Great'],['good','Good'],['okay','Okay'],['tough','Tough']],HARDS=[['easy','Easy'],['moderate','Moderate'],['hard','Hard'],['vhard','Very hard']];
+const logText=()=>{const m=RF_(),f=FEELS.find(x=>x[0]===LOG.feel),h=HARDS.find(x=>x[0]===LOG.hard);return m.log(m.mode[RP.mode],kmS(RUN.done),m.dur(RUN.secs/60),f?T(f[1]):'',h?T(h[1]):'',LOG.learn.trim())};
+function drawDone(){const B=$('runBody'),m=RF_();const o=runSVG(RUN.P,RUN.done,null);if(!LOG)LOG={media:[],feel:null,learn:'',hard:null,shared:false};
+const seg=(name,opts,cur)=>`<div class="seg" role="group">${opts.map(([k,l])=>`<button data-${name}="${k}" aria-pressed="${cur===k}">${T(l)}</button>`).join('')}</div>`;
+const share='https://wa.me/?text='+encodeURIComponent(logText()+' '+location.href.split('#')[0]+'#run');
+B.innerHTML=`<div class="pl"><h2>${T('You finished')}</h2><p>${esc(m.done(kmS(RUN.done),m.dur(RUN.secs/60),RUN.seen.size))}</p><ul class="chips">${[...RUN.seen].map(n=>`<li><a href="#sign-${n}">${n}. ${esc(nmS(SIGNS[n-1]))}</a></li>`).join('')}</ul>
+<h2>${T('Log this run')}</h2>
+<div class="fld"><span>${T('Add photos or videos')}</span><label class="btn alt2 up" for="lMedia">${T('Choose files')}</label><input type="file" id="lMedia" accept="image/*,video/*" multiple hidden>
+<div class="lmedia">${LOG.media.map((x,k)=>`<div>${x.v?`<video src="${x.u}" muted playsinline></video>`:`<img src="${x.u}" alt="">`}<button data-rm="${k}" aria-label="${esc(T('Remove'))}">×</button></div>`).join('')}</div></div>
+<div class="fld"><span>${T('How did this run feel?')}</span>${seg('feel',FEELS,LOG.feel)}</div>
+<label class="fld"><span>${T('What did you learn?')}</span><textarea id="lLearn" rows="4" maxlength="600">${esc(LOG.learn)}</textarea></label>
+<div class="fld"><span>${T('How hard was this trail for you?')}</span>${seg('hard',HARDS,LOG.hard)}</div>
+${LOG.shared?`<p>${T('Your run was added to the community count.')}</p><div class="btns"><button class="btn" id="lCopy">${T('Copy')}</button><a class="btn" href="${share}" target="_blank" rel="noopener" id="lWa">${T('Send on WhatsApp')}</a></div>`:`<div class="btns"><button class="btn share" id="lShare">${T('Share')}</button></div>`}
+<div class="btns"><button class="btn alt2" id="rAgain">${T('Plan another')}</button></div></div>
+<div class="pr"><div class="frame"><img alt="" src="${BASE[o.v].src}"><svg viewBox="0 0 1280 822" role="img" aria-label="${esc(T('Run mode'))}">${o.h}</svg></div></div>`;
+$('rAgain').onclick=()=>{LOG.media.forEach(x=>URL.revokeObjectURL(x.u));LOG=null;RUN=null;drawRun();scrollTo(0,0)};
+$('lMedia').onchange=e=>{[...e.target.files].slice(0,12).forEach(f=>LOG.media.push({u:URL.createObjectURL(f),v:f.type.startsWith('video')}));drawDone()};
+B.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{const x=LOG.media.splice(+b.dataset.rm,1)[0];URL.revokeObjectURL(x.u);drawDone()});
+B.querySelectorAll('[data-feel]').forEach(b=>b.onclick=()=>{LOG.feel=b.dataset.feel;drawDone()});
+B.querySelectorAll('[data-hard]').forEach(b=>b.onclick=()=>{LOG.hard=b.dataset.hard;drawDone()});
+$('lLearn').oninput=e=>{LOG.learn=e.target.value;if($('lWa'))$('lWa').href='https://wa.me/?text='+encodeURIComponent(logText()+' '+location.href.split('#')[0]+'#run')};
+if($('lShare'))$('lShare').onclick=()=>{LOG.shared=true;C[RP.mode]=(C[RP.mode]||0)+1;C.km+=RUN.done;myLogs.unshift([RF_().feed(RF_().mode[RP.mode],planEnds(RUN.P).map(nmS)),`${kmS(RUN.done)} ${RF_().km}`]);showC();drawFeed();
+ try{const a=JSON.parse(localStorage.getItem('shalem-runs')||'[]');a.unshift({at:Date.now(),mode:RP.mode,km:+kmS(RUN.done),secs:Math.round(RUN.secs),feel:LOG.feel,hard:LOG.hard,learn:LOG.learn.trim(),media:LOG.media.length});localStorage.setItem('shalem-runs',JSON.stringify(a.slice(0,50)))}catch(e){}
+ drawDone()};
+if($('lCopy'))$('lCopy').onclick=async()=>{try{await navigator.clipboard.writeText(logText());$('lCopy').textContent=T('Copied')}catch(e){}}}
+/* sign pop-up */
+function openPop(t){POP={t,step:'top'};if(RUN&&RUN.mode==='sim')RUN.paused=true;drawPop()}
+function closePop(){hush();POP=null;const p=$('runPop');if(p)p.innerHTML=''}
+function drawPop(){const p=$('runPop');if(!p||!POP)return;const t=POP.t,X=signText(t);
+const para=a=>a.map(x=>`<p>${esc(x)}</p>`).join('');
+const parts=[['shared','What both sides agree on'],['israeli','The Israeli perspective'],['palestinian','The Palestinian perspective']].filter(x=>X[x[0]].length);
+let body=`<h2>${t.n}. ${esc(nmS(t))}</h2><p>${esc(X.lead)}</p>`;
+if(POP.step==='explore')body+=parts.map(([k,l])=>`<section><h3>${T(l)}</h3>${para(X[k])}</section>`).join('')+`<p><a href="#sign-${t.n}" id="pFull">${T('Sources and further reading')}</a></p>`;
+if(POP.step==='listen')body+=`<h3>${T('Keep listening')}</h3><div class="btns">${parts.map(([k,l])=>`<button class="btn alt" data-part="${k}">${T(l)}</button>`).join('')}</div>`;
+const sayB=canSay()?`<button class="btn alt" id="pSay">${POP.step==='listen'?T('Stop reading'):T('Listen')}</button>`:'';
+body+=`<div class="btns">${POP.step==='top'?sayB+`<button class="btn alt" id="pExp">${T('Stop and explore')}</button>`:POP.step==='listen'?sayB:''}<button class="btn alt2" id="pGo">${POP.step==='explore'?T('Back to the run'):T('Keep going')}</button></div>${canSay()?'':`<p class="note">${T('Read aloud is not available here. The text is on screen.')}</p>`}`;
+p.innerHTML=`<div class="pop" role="dialog" aria-modal="false" aria-label="${esc(nmS(t))}"><div class="w"><div class="pin">${body}</div></div></div>`;
+const g=$('pGo');g.onclick=()=>{closePop();if(RUN&&!RUN.fin){RUN.paused=false;if($('rPause'))$('rPause').textContent=T('Pause');check()}};
+if($('pExp'))$('pExp').onclick=()=>{hush();RUN.paused=true;if($('rPause'))$('rPause').textContent=T('Keep going');POP.step='explore';drawPop();p.querySelector('.pop').scrollTop=0};
+if($('pSay'))$('pSay').onclick=()=>{if(POP.step==='listen'){hush();POP.step='top';drawPop();return}POP.step='listen';drawPop();say([nmS(t),X.lead])};
+p.querySelectorAll('[data-part]').forEach(x=>x.onclick=()=>{hush();say([T(parts.find(q=>q[0]===x.dataset.part)[1]),...X[x.dataset.part]])});
+if($('pFull'))$('pFull').onclick=()=>{endRun()};
+g.focus({preventScroll:true})}
+
+/* router */
+function route(){
+const m=location.hash.match(/^#sign-(\d+)$/);
+if(m&&signPage(+m[1])){document.body.classList.add('sign');scrollTo(0,0)}
+else if(location.hash==='#qr'&&qrSheet()){document.body.classList.add('sign');scrollTo(0,0)}
+else if(location.hash==='#run'){const was=!!$('runBody');runPage();document.body.classList.add('sign');if(!was)scrollTo(0,0)}
+else{document.body.classList.remove('sign');const el=location.hash&&document.querySelector(location.hash);if(el)el.scrollIntoView()}
+}
+addEventListener('hashchange',route);
+const stepSign=d=>{const m=location.hash.match(/^#sign-(\d+)$/);if(!m)return;const N=SIGNS.length;location.hash='#sign-'+(((+m[1]-1+d)%N+N)%N+1)};
+addEventListener('keydown',e=>{if(!document.body.classList.contains('sign')||e.target.closest('input,textarea'))return;const r=document.documentElement.dir==='rtl'?-1:1;if(e.key==='ArrowRight')stepSign(r);if(e.key==='ArrowLeft')stepSign(-r)});
+let tx=null,ty=null;$('sign-view').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$('sign-view').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)){const r=document.documentElement.dir==='rtl'?-1:1;stepSign(dx<0?r:-r)}},{passive:true});
+window.SH={T:x=>T(x),name:t=>nmS(t),km:k=>`${k} ${RF[LANG].km}`};
+function renderAll(){applyStatic();drawRoute();listSigns();drawTL();drawLoops();drawPartners();drawGroups();drawFeed();drawConn();if(document.body.classList.contains('sign'))route();dispatchEvent(new Event('shalem-render'))}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{LANG=b.dataset.lang;try{localStorage.setItem('shalem-lang',LANG)}catch(e){}renderAll()}));
+renderAll();route();
+}
+</script>
+<script src="quotes.js"></script>
+<script src="edges.js"></script>
+<script>
+(()=>{const ids=['home','about','why','voices','preview','route','loops','timeline','community','partners'];
+const ns='http://www.w3.org/2000/svg';let k=0;
+for(let i=1;i<ids.length;i++){const sec=document.getElementById(ids[i]),prev=document.getElementById(ids[i-1]);if(!sec||!prev)continue;
+const sv=document.createElementNS(ns,'svg');sv.setAttribute('class','edge');sv.setAttribute('viewBox','0 0 1000 100');sv.setAttribute('preserveAspectRatio','none');sv.setAttribute('aria-hidden','true');
+const pa=document.createElementNS(ns,'path');pa.setAttribute('d',EDGES[k++%EDGES.length]);sv.appendChild(pa);
+sec.classList.add('edged');prev.classList.add('pre-edge');sec.prepend(sv);
+const set=()=>{pa.setAttribute('fill',getComputedStyle(sec).backgroundColor)};set();addEventListener('DOMContentLoaded',set);addEventListener('load',set);}
+})();
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="preview.js"></script>
+
+<style>
+/* Minimal: square corners, text toggles, caps header */
+ol.tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:24px;max-width:800px}
+ol.tl li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 24px}
+ol.tl .d{font-size:16px}
+@media(max-width:600px){ol.tl li{grid-template-columns:1fr}}
+.btn,.card,.name,.frame,.photo,.pop,.chips a,.search input,.run textarea,.lmedia div,.lmedia button,.arr,.fld select,.fld input,.secs button,.lsel button,.picks button{border-radius:0!important}
+.top nav a,.langs button{text-transform:uppercase;letter-spacing:.04em}
+.seg,.views,.langs{display:flex;align-items:center;gap:0}
+.seg button,.views button,.langs button{all:unset;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;padding:0;color:var(--brown);text-underline-offset:6px;text-decoration-thickness:1px}
+.langs{gap:24px}
+.seg button+button::before,.views button+button::before{content:"|";padding:0 12px;text-decoration:none;display:inline-block}
+.seg button[aria-pressed=true],.views button[aria-pressed=true],.langs button[aria-pressed=true]{background:none;color:var(--brown);text-decoration:underline}
+.seg button:focus-visible,.views button:focus-visible,.langs button:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.card .seg button,.card .views button,.pop .seg button,.sh .seg button{color:var(--white)}
+</style>
+
+<style>
+/* Sections: one screen each, colour everywhere */
+[hidden]{display:none!important}
+@media(min-width:1100px){:root{--m:128px}}
+:root{--hh:72px}
+h1,h2,h3{font-weight:700}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{line-height:1.2}
+.hero,.sec,.pv,.com{min-height:calc(100svh - var(--hh));display:flex;flex-direction:column;justify-content:center}
+.hero>.w,.sec>.w,.pv>.w,.com>.w{width:100%}
+.sec{padding:64px 0}
+#about{background:var(--orange);color:var(--brown)}
+#why{background:var(--brown);color:var(--white);padding-top:64px!important}
+#voices{background:var(--green)}
+#sections{background:var(--brown);color:var(--white)}
+#loops{background:var(--orange)}
+#before{background:var(--blue)}
+#signs{background:var(--white)}
+#timeline{background:var(--green)}
+#community{background:var(--orange)}
+#partners{background:var(--white);min-height:0;padding:64px 0}
+#voices .v-green{background:var(--white);color:var(--brown)}
+#voices .v-green .pic{background:var(--brown);color:var(--white)}
+#about .steps li::before{background:var(--brown);color:var(--white)}
+#about .btn.alt,#loops .btn.alt,#community .btn.alt{background:var(--white)}
+#loops .chips a{background:var(--white)}
+#community #bStrava,#community #bGarmin,#community #cGo{background:var(--brown);color:var(--white)}
+#sections .secs button{background:var(--white);color:var(--brown)}
+#sections .secs button[aria-pressed=true]{background:var(--orange);color:var(--brown)}
+/* Route: map, card and list on one screen */
+.rt{padding:32px 0;background:var(--green)}
+.rhd{display:flex;align-items:baseline;flex-wrap:wrap;gap:16px 32px;margin-bottom:24px}
+.rhd .views{margin:0}
+@media(min-width:861px){
+ .rt .cols{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:minmax(0,1fr);align-items:stretch;gap:24px;height:calc(100svh - var(--hh) - 64px - 72px)}
+ .rt .a{grid-column:1;display:flex;flex-direction:column;min-height:0}
+ .rt .b{grid-column:2;display:flex;flex-direction:column;min-height:0}
+ .rt .a{container-type:size}
+ .rt .frame{flex:none;width:min(100cqw,calc((100cqh - 48px) * 1280 / 822));aspect-ratio:1280/822}
+ .rt .a>p{margin-top:12px!important;font-size:12px;line-height:1.2}
+ .rlist{flex:1;max-height:none;min-height:0;margin-top:16px}
+ .card{padding:24px;gap:12px}
+}
+</style>
+
+<style>
+/* Community, clean layout: unit 8, 12 col grid, gutter 24 */
+#community .tot{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-bottom:48px}
+#community .tot div{background:var(--brown);color:var(--white);padding:24px;gap:8px}
+#community .tot b{font-weight:700;font-size:64px;line-height:1}
+#community .tot span{font-size:16px;line-height:1.2}
+#community .crow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 24px;align-items:center;margin-bottom:48px}
+#community .crow h3{grid-column:1/-1;font-size:32px}
+#community .crow p{grid-column:1/7}
+#community .crow .btns{grid-column:7/-1;justify-content:flex-end}
+#community .crow #cMsg{grid-column:1/-1}
+#community .gh{font-size:32px;margin-bottom:16px}
+#community .groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+#community .groups li{background:var(--white);padding:24px;gap:8px;display:flex;flex-direction:column}
+#community .groups h3{font-size:16px;font-weight:700;line-height:1.2}
+#community .groups p{flex:1}
+#community .groups .btn{margin-top:8px}
+@media(max-width:860px){#community .tot,#community .groups{grid-template-columns:repeat(2,minmax(0,1fr))}#community .groups{grid-template-columns:1fr}#community .crow p,#community .crow .btns{grid-column:1/-1;justify-content:flex-start}#community .tot b{font-size:48px}}
+</style>
+
+<script>
+{const S=document.getElementById('tlSc'),st=d=>{const r=document.documentElement.dir==='rtl'?-1:1;S.scrollBy({left:d*r*Math.min(768,S.clientWidth*.8),behavior:'smooth'})};
+document.getElementById('tlPrev').onclick=()=>st(-1);document.getElementById('tlNext').onclick=()=>st(1);
+let dn=null;S.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;dn={x:e.clientX,l:S.scrollLeft,m:false}});
+addEventListener('pointermove',e=>{if(!dn)return;const dx=e.clientX-dn.x;if(Math.abs(dx)>4){dn.m=true;S.classList.add('drag')}S.scrollLeft=dn.l-dx});
+addEventListener('pointerup',()=>{if(dn&&dn.m){const c=ev=>{ev.preventDefault();ev.stopPropagation()};S.addEventListener('click',c,{capture:true,once:true})}dn=null;S.classList.remove('drag')});}
+</script>
+<style>
+#timeline{height:auto!important;padding:64px 0}
+.tlpin{position:static;height:auto;overflow:visible;padding-top:0}
+.tlhd{align-items:baseline}
+.tlar{display:flex;gap:8px;margin-inline-start:auto}
+.tlar .arr{width:48px;height:48px;border:0;background:var(--brown);color:var(--white);font-size:16px;cursor:pointer}
+.tlsc{overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--brown) transparent;cursor:grab;padding-bottom:16px}
+.tlsc.drag{cursor:grabbing;user-select:none}
+.htl{transform:none!important}
+.htl .ev{text-decoration:none;color:inherit}
+.htl a.ev:hover span:last-of-type,.htl a.ev:focus-visible span:last-of-type{text-decoration:underline}
+.htl .ev u{text-underline-offset:3px}
+.htl i.el{height:240px}
+.htl.trail .yr.tn b{font-weight:700}
+.htl.trail li{width:200px;padding-inline-end:24px}
+.htl.trail i{margin-inline-end:-24px}
+@media(max-width:860px){.htl i.el{height:200px}.tlar{display:none}}
+</style>
+
+<style>
+.legend{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:12px;line-height:1.2}
+.legend li{display:flex;align-items:center;gap:8px}
+.legend li.cr{flex-basis:100%}
+.rhd .near{margin-inline-start:auto}
+#rMap.tap{cursor:crosshair}
+@media(max-width:860px){.rhd .near{margin-inline-start:0}}
+</style>
+
+<style>
+/* Sign page drawers: background open, perspectives and timeline pull open sideways */
+.drawers{grid-column:1/-1;display:flex;min-height:560px}
+.dr{display:flex;flex:0 0 80px;overflow:hidden;transition:flex-basis .4s ease,flex-grow .4s ease;background:var(--white);color:var(--brown)}
+.dr.open{flex:1 1 0}
+.dr[data-c=bg]{background:var(--white)}
+.dr[data-c=il]{background:var(--blue)}
+.dr[data-c=pa]{background:var(--green)}
+.dr[data-c=tl]{background:var(--brown);color:var(--white)}
+.dh{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 80px;display:flex;justify-content:center;padding:32px 0;writing-mode:vertical-rl;font-size:32px;font-weight:700;line-height:1}
+html[lang=ar] .dh{line-height:1.2}
+.dh:focus-visible{outline:2px solid var(--orange);outline-offset:-4px}
+.dr.open .dh{display:none}
+.dc{display:none;padding:48px;max-width:880px}
+.dr.open .dc{display:flex;flex-direction:column;gap:16px}
+.dc h2{font-size:48px;margin-bottom:16px}
+.dr[data-c=tl] ol.tl{position:relative;gap:24px;padding-inline-start:32px}
+.dr[data-c=tl] ol.tl::before{content:"";position:absolute;inset-inline-start:5px;top:6px;bottom:6px;width:2px;background:var(--white)}
+.dr[data-c=tl] ol.tl li{position:relative}
+.dr[data-c=tl] ol.tl li::before{content:"";position:absolute;inset-inline-start:-32px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--white)}
+@media(max-width:860px){.drawers{flex-direction:column;min-height:0}.dr{flex:none;flex-direction:column}.dr.open{flex:none}.dh{writing-mode:horizontal-tb;flex:none;justify-content:flex-start;padding:24px;font-size:24px}.dc{padding:24px}.dc h2{font-size:32px}}
+</style>
+<script>
+document.addEventListener('click',e=>{const b=e.target.closest('.dh');if(!b)return;const box=b.closest('.drawers');box.querySelectorAll('.dr').forEach(d=>{const on=d===b.parentElement;d.classList.toggle('open',on);d.querySelector('.dh').setAttribute('aria-expanded',on)})});
+</script>
+
+<script>
+{const F=document.getElementById('rF'),r=()=>F.getBoundingClientRect(),{zTo,zApply,BASE}=SHZ,ZM=SHZ.ZM;
+const ci=document.getElementById('rCity');{const A=BASE.all,C=BASE.city,mm=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360)),sx=v=>(v-A.w)/(A.e-A.w)*100,sy=la=>(mm(A.n)-mm(la))/(mm(A.n)-mm(A.s))*100;
+ ci.style.left=sx(C.w)+'%';ci.style.top=sy(C.n)+'%';ci.style.width=(sx(C.e)-sx(C.w))+'%';ci.style.height=(sy(C.s)-sy(C.n))+'%'}
+F.addEventListener('wheel',e=>{e.preventDefault();const b=r();zTo(ZM.z*Math.exp(-e.deltaY*.0015),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+document.getElementById('zIn').onclick=()=>zTo(ZM.z*1.6);document.getElementById('zOut').onclick=()=>zTo(ZM.z/1.6);
+const P=new Map();let st=null;
+F.addEventListener('pointerdown',e=>{if(e.target.closest('.zb'))return;F.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});ZM.moved=false;st={x:ZM.x,y:ZM.y,z:ZM.z,pts:[...P.values()].map(p=>({...p}))}});
+F.addEventListener('pointermove',e=>{if(!P.has(e.pointerId)||!st)return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});const ps=[...P.values()],b=r();
+ if(ps.length===1&&st.pts.length===1){const dx=ps[0].x-st.pts[0].x,dy=ps[0].y-st.pts[0].y;if(Math.hypot(dx,dy)>4)ZM.moved=true;ZM.x=st.x+dx;ZM.y=st.y+dy;zApply()}
+ else if(ps.length>=2&&st.pts.length>=2){ZM.moved=true;const d0=Math.hypot(st.pts[0].x-st.pts[1].x,st.pts[0].y-st.pts[1].y),d1=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y),cx=(ps[0].x+ps[1].x)/2-b.left,cy=(ps[0].y+ps[1].y)/2-b.top;ZM.x=st.x;ZM.y=st.y;ZM.z=st.z;zTo(st.z*d1/d0,cx,cy)}});
+const up=e=>{P.delete(e.pointerId);st=P.size?{x:ZM.x,y:ZM.y,z:ZM.z,pts:[...P.values()].map(p=>({...p}))}:null;if(!P.size)setTimeout(()=>{ZM.moved=false},0)};
+F.addEventListener('pointerup',up);F.addEventListener('pointercancel',up);
+F.addEventListener('click',e=>{if(ZM.moved){e.stopPropagation();e.preventDefault()}},true);
+addEventListener('resize',zApply);}
+</script>
+<style>
+.zf{touch-action:none;cursor:grab;user-select:none}
+.zf:active{cursor:grabbing}
+.zm{position:absolute;inset:0;transform-origin:0 0}
+.zm img,.zm svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.zm #rCity{inset:auto;object-fit:fill}
+.zb{position:absolute;top:16px;inset-inline-end:16px;display:flex;flex-direction:column;gap:8px}
+.zb button{width:40px;height:40px;border:0;background:var(--brown);color:var(--white);font:inherit;font-size:24px;line-height:1;cursor:pointer}
+.pvcard{position:absolute;left:var(--m);bottom:32px;width:min(400px,calc(100% - 32px));background:var(--brown);color:var(--white);padding:24px;display:flex;flex-direction:column;gap:16px}
+[dir=rtl] .pvcard{left:auto;right:var(--m)}
+.pvcard[hidden]{display:none}
+.pvcard h3{font-size:24px;padding-inline-end:40px}
+.pvcard .btn{align-self:flex-start}
+.pvcard .x{position:absolute;top:16px;inset-inline-end:16px;width:32px;height:32px;border:0;background:none;color:var(--white);font-size:24px;cursor:pointer}
+.pv-m.on{background:var(--orange)}
+.pvbar{display:none!important}
+@media(max-width:860px){.pvcard{left:16px;right:16px;width:auto;bottom:16px}}
+</style>
+
+<style>
+/* Drawers as thin spines, like the strip animation reference */
+.drawers{min-height:640px}
+.dr{flex:0 0 56px;transition:flex-grow .55s cubic-bezier(.6,0,.2,1),flex-basis .55s cubic-bezier(.6,0,.2,1)}
+.dr.open{flex:1 1 56px}
+.dh{flex:0 0 56px;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:24px 0}
+html[lang=he] .dh,html[lang=ar] .dh{text-transform:none;letter-spacing:0}
+.dr.open .dc{animation:drIn .5s .2s both}
+@keyframes drIn{from{transform:translateX(24px)}to{transform:none}}
+[dir=rtl] .dr.open .dc{animation-name:drInR}
+@keyframes drInR{from{transform:translateX(-24px)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.dr{transition:none}.dr.open .dc{animation:none}}
+@media(max-width:860px){.dr{flex:none}.dh{flex:none;font-size:16px}}
+</style>
+</body>
+</html>
