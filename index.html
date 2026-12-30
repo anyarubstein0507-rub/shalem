@@ -98,6 +98,24 @@ button,input{font:inherit;color:inherit}
 .hero .pic{grid-column:1/-1!important;margin-top:16px}
 .hero .btn.alt{background:var(--blue)!important;color:var(--brown)}
 </style>
+<style>
+/* app look for run mode */
+html.app .top,html.app footer,html.app .sh p{display:none!important}
+html.app .sh{padding:16px 0 20px!important}
+html.app .sh h1{font-size:32px}
+html.app .run .btn,html.app .pop .btn{border-radius:999px!important;min-height:52px;padding:0 28px}
+html.app .run .card,html.app .run .frame,html.app .run .fld select,html.app .run .fld input,html.app .run textarea,html.app .run .lmedia div{border-radius:20px!important;overflow:hidden}
+html.app .pop{border-radius:28px 28px 0 0!important;box-shadow:0 -8px 32px rgba(34,21,13,.25)}
+html.app .pop::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--white);opacity:.6;margin:-16px auto 16px}
+html.app .run .seg{gap:8px}
+html.app .run .seg button{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;background:#fff;color:var(--brown)}
+html.app .run .seg button::before{content:none!important}
+html.app .run .seg button[aria-pressed=true]{background:var(--brown);color:var(--white);text-decoration:none}
+html.app .run .chips a{border-radius:999px!important}
+html.app .run .stats div{background:#fff;border-radius:20px;padding:16px}
+html.app .run .stats b{font-weight:700}
+</style>
+<script>(()=>{const f=()=>document.documentElement.classList.toggle('app',location.hash==='#run');f();addEventListener('hashchange',f)})();</script>
 </head>
 <body>
 
