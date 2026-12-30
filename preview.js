@@ -39,7 +39,7 @@ controls.enablePan=false;
 /* terrain: palette blue, hillshade and 25 m contour lines (no blurry map photo) */
 const CSSV=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
 const SRGB=h=>{h=h.replace('#','');return new THREE.Vector3(parseInt(h.slice(0,2),16)/255,parseInt(h.slice(2,4),16)/255,parseInt(h.slice(4,6),16)/255)};
-const BLUE=new THREE.Color(CSSV('--blue')||'#C2D6EA'),BROWN=new THREE.Color(CSSV('--brown')||'#22150D');
+const BLUE=new THREE.Color(CSSV('--blue')||'#A8B8ED'),BROWN=new THREE.Color(CSSV('--brown')||'#22150D');
 scene.background=BLUE.clone();scene.fog=new THREE.Fog(BLUE.clone(),12,26);
 {const U=3,NX=(GX-1)*U+1,NY=(GY-1)*U+1,pos=new Float32Array(NX*NY*3),hm=new Float32Array(NX*NY),sh=new Float32Array(NX*NY);
  const hG=(fx,fy)=>{const x0=Math.max(0,Math.min(GX-2,Math.floor(fx))),y0=Math.max(0,Math.min(GY-2,Math.floor(fy))),tx=fx-x0,ty=fy-y0;
@@ -51,7 +51,7 @@ scene.background=BLUE.clone();scene.fog=new THREE.Fog(BLUE.clone(),12,26);
   const dx=(rr-l)/(2*cw),dz=(d-u)/(2*ch),nx=-dx,nz=-dz,len=Math.hypot(nx,1,nz),L=[-.55,.75,-.38];sh[i]=Math.max(0,(nx*L[0]+L[1]+nz*L[2])/len/Math.hypot(...L))}
  const idx=new Uint32Array((NX-1)*(NY-1)*6);let k=0;for(let r=0;r<NY-1;r++)for(let c=0;c<NX-1;c++){const a=r*NX+c,b=a+1,d=a+NX,e=d+1;idx[k++]=a;idx[k++]=d;idx[k++]=b;idx[k++]=b;idx[k++]=d;idx[k++]=e}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('hm',new THREE.BufferAttribute(hm,1));g.setAttribute('sh',new THREE.BufferAttribute(sh,1));g.setIndex(new THREE.BufferAttribute(idx,1));
- const m=new THREE.ShaderMaterial({uniforms:{blue:{value:SRGB(CSSV('--blue')||'#C2D6EA')},ink:{value:SRGB(CSSV('--brown')||'#22150D')},cc:{value:new THREE.Vector2(0,0)},hr:{value:new THREE.Vector2(1,1)},fogColor:{value:BLUE},fogNear:{value:12},fogFar:{value:26}},  vertexShader:`attribute float hm;attribute float sh;varying float vH;varying float vS;varying vec3 vW;
+ const m=new THREE.ShaderMaterial({uniforms:{blue:{value:SRGB(CSSV('--blue')||'#A8B8ED')},ink:{value:SRGB(CSSV('--brown')||'#22150D')},cc:{value:new THREE.Vector2(0,0)},hr:{value:new THREE.Vector2(1,1)},fogColor:{value:BLUE},fogNear:{value:12},fogFar:{value:26}},  vertexShader:`attribute float hm;attribute float sh;varying float vH;varying float vS;varying vec3 vW;
 void main(){vH=hm;vS=sh;vW=position;vec4 mvPosition=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mvPosition;
 }`,
   fragmentShader:`uniform vec3 blue;uniform vec3 ink;uniform vec2 cc;uniform vec2 hr;varying float vH;varying float vS;varying vec3 vW;

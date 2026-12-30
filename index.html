@@ -8,7 +8,7 @@
 <style>
 @font-face{font-family:Ratzif;src:url(fonts/ratzif-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Ratzif;src:url(fonts/ratzif-bold.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{color-scheme:light;--blue:#C2D6EA;--green:#E5E798;--brown:#22150D;--white:#F3E8DA;--orange:#E64F18;--m:64px;--g:24px}
+:root{color-scheme:light;--blue:#A8B8ED;--green:#C6BD56;--brown:#22150D;--white:#F3E8DA;--orange:#E64F18;--m:64px;--g:24px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;background:var(--white);color:var(--brown);font:400 16px/1.2 Ratzif,sans-serif;overflow-x:clip}
@@ -241,7 +241,7 @@ html[lang=ar] body{font-family:Ratzif,sans-serif}
 <div class="rhd"><h2 style="font-size:48px">The route</h2><button class="btn near" id="nearBtn">Find what's near me</button></div>
 <div class="cols">
 <div class="a">
-<div class="frame zf" id="rF"><div class="zm" id="rZ"><img id="rImg" alt="" src="base-all-v3.jpg"><img id="rCity" alt="" src="base-city-v3.jpg"><svg id="rMap" viewBox="0 0 1280 822" role="img" aria-label="The Shalem route on a Jerusalem street map"></svg></div><div class="zb"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&#8722;</button></div></div>
+<div class="frame zf" id="rF"><div class="zm" id="rZ"><img id="rImg" alt="" src="base-all-v4.jpg"><img id="rCity" alt="" src="base-city-v4.jpg"><svg id="rMap" viewBox="0 0 1280 822" role="img" aria-label="The Shalem route on a Jerusalem street map"></svg></div><div class="zb"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&#8722;</button></div></div>
 <ul class="legend" id="rLeg"></ul>
 </div>
 <div class="b">
@@ -485,7 +485,7 @@ $('q').placeholder=T('Try 1948, railway, spring, border');
 document.documentElement.lang=LANG;document.documentElement.dir=LANG==='en'?'ltr':'rtl';
 document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG))}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const BASE={all:{src:'base-all-v3.jpg',n:31.805518554683438,s:31.733277251661814,w:35.119342803955085,e:35.25152206420899},city:{src:'base-city-v3.jpg',n:31.788521384834787,s:31.755685386137017,w:35.195474624633796,e:35.25555610656739}};
+const BASE={all:{src:'base-all-v4.jpg',n:31.805518554683438,s:31.733277251661814,w:35.119342803955085,e:35.25152206420899},city:{src:'base-city-v4.jpg',n:31.788521384834787,s:31.755685386137017,w:35.195474624633796,e:35.25555610656739}};
 const IW=1280,IH=822,merc=la=>Math.log(Math.tan(Math.PI/4+la*Math.PI/360));
 const XY=(b,la,lo)=>[(lo-b.w)/(b.e-b.w)*IW,(merc(b.n)-merc(la))/(merc(b.n)-merc(b.s))*IH];
 const inB=(b,la,lo)=>la<b.n&&la>b.s&&lo>b.w&&lo<b.e;
@@ -513,7 +513,7 @@ return h}
 const pickView=i=>inB(BASE.city,SIGNS[i].lat,SIGNS[i].lon)?'city':'all';
 
 /* hero */
-$('heroMap').innerHTML=`<img alt="" src="base-all-v3.jpg"><svg viewBox="0 0 1280 822" role="img" aria-label="Map of the 61 km Shalem loop through Jerusalem">${mapSVG('all',-1,false)}</svg>`;
+$('heroMap').innerHTML=`<img alt="" src="base-all-v4.jpg"><svg viewBox="0 0 1280 822" role="img" aria-label="Map of the 61 km Shalem loop through Jerusalem">${mapSVG('all',-1,false)}</svg>`;
 
 /* route */
 const SECS=[
@@ -966,12 +966,12 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{line-height:1.2}
 .sec{padding:64px 0}
 #about{background:var(--orange);color:var(--brown)}
 #why{background:var(--brown);color:var(--white);padding-top:64px!important}
-#voices{background:var(--green)}
+#voices{background:var(--white)}
 #sections{background:var(--brown);color:var(--white)}
 #loops{background:var(--orange)}
 #before{background:var(--blue)}
 #signs{background:var(--white)}
-#timeline{background:var(--green)}
+#timeline{background:var(--white)}
 #community{background:var(--orange)}
 #partners{background:var(--white);min-height:0;padding:64px 0}
 #voices .v-green{background:var(--white);color:var(--brown)}
@@ -983,7 +983,7 @@ html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{line-height:1.2}
 #sections .secs button{background:var(--white);color:var(--brown)}
 #sections .secs button[aria-pressed=true]{background:var(--orange);color:var(--brown)}
 /* Route: map, card and list on one screen */
-.rt{padding:32px 0;background:var(--green)}
+.rt{padding:32px 0;background:var(--white)}
 .rhd{display:flex;align-items:baseline;flex-wrap:wrap;gap:16px 32px;margin-bottom:24px}
 .rhd .views{margin:0}
 @media(min-width:861px){
