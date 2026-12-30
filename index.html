@@ -148,6 +148,42 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 new MutationObserver(()=>document.querySelectorAll('.drawers:not(.obs)').forEach(d=>{d.classList.add('obs');if(RM||!io)return;d.classList.add('pre');io.observe(d)})).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
+<style>
+/* full-bleed maps */
+.hero .pic .frame,.media .frame{width:100vw;margin-left:calc(50% - 50vw)}
+.media .frame{grid-column:1/-1!important}
+.media .photo{grid-column:1/-1!important}
+.rt .cols{display:block!important;height:auto!important}
+.rt .a{container-type:normal!important}
+#rF{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)}
+.rt .b{margin-top:24px;max-width:720px}
+/* loops accordion */
+#loops{padding-bottom:0!important}
+.lacc{list-style:none;padding:0;margin:32px 0 0}
+.lb>button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer}
+.lbh{display:flex!important;align-items:center;gap:24px;min-height:88px}
+.lb .ln{flex:1;font:700 24px/1.2 Ratzif,sans-serif}
+.lb .km{font-size:20px;font-variant-numeric:tabular-nums}
+.lb .pm{width:20px;height:20px;position:relative;flex:none}
+.lb .pm::before,.lb .pm::after{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:currentColor;transition:transform .35s}
+.lb .pm::after{transform:rotate(90deg)}
+.lb.open .pm::after{transform:rotate(0)}
+.lb>button:focus-visible{outline:2px solid var(--orange);outline-offset:-4px}
+.lp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.lb.open .lp{grid-template-rows:1fr}
+.lpi{overflow:hidden;min-height:0}
+.lpi .frame{border-radius:0!important}
+.ltx{display:flex;flex-direction:column;gap:16px;padding-top:24px!important;padding-bottom:48px!important}
+.ltx .ll{font-weight:700}
+.c-blue{background:var(--blue);color:var(--brown)}
+.c-green{background:var(--green);color:var(--brown)}
+.c-white{background:var(--white);color:var(--brown)}
+.c-brown{background:var(--brown);color:var(--white)}
+.c-brown .chips a{background:var(--white);color:var(--brown)}
+.c-white .chips a{background:var(--blue)}
+@media(max-width:700px){.lbh{min-height:72px;gap:16px}.lb .ln{font-size:20px}.lb .km{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.lp{transition:none}}
+</style>
 </head>
 <body>
 
@@ -333,12 +369,9 @@ html[lang=ar] body{font-family:Ratzif,sans-serif}
 </style>
 <section class="sec loops" id="loops"><div class="w">
 <h2>Selected routes</h2>
-
-<div class="cols">
-<div class="a"><ol class="lsel" id="lsel"></ol></div>
-<div class="b" id="ldet" aria-live="polite"></div>
 </div>
-</div></section>
+<ol class="lacc" id="lsel"></ol>
+</section>
 
 <style>
 .info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px var(--g)}
@@ -618,7 +651,7 @@ function nearFrom(la,lo){ME=[la,lo];NEARMODE=false;
  let li=0,ld=1e9;LOOPS.forEach((L,i)=>L.pts.forEach(p=>{const d=hav(la,lo,p[0],p[1]);if(d<ld){ld=d;li=i}}));
  sel=bi;sec=0;view=null;drawRoute();const t=SIGNS[bi],L=LOOPS[li],ln=LANG==='en'?L.name:(LOOP_T[li]&&LOOP_T[li][LANG]?LOOP_T[li][LANG][0]:L.name);
  $('rCard').innerHTML=`<h3>${T('Closest to you')}</h3><p><b>${t.n}. ${esc(nmS(t))}</b><br>${AWAY[LANG](bd.toFixed(1))}</p><a class="btn alt" style="align-self:start" href="#sign-${t.n}">${T('Read the full sign')}</a><p><b>${esc(ln)}</b>, ${L.km} ${F().km}<br>${AWAY[LANG](ld.toFixed(1))}</p><button class="btn alt" style="align-self:start" id="nearLoop">${T('See this loop')}</button>`;
- $('nearLoop').onclick=()=>{const bt=document.querySelector(`#lsel button[data-l="${li}"]`);if(bt)bt.click();$('loops').scrollIntoView({behavior:'smooth'})}}
+ $('nearLoop').onclick=()=>{loop=li;drawLoops();$('loops').scrollIntoView({behavior:'smooth'})}}
 function askTap(){NEARMODE=true;$('rMap').classList.add('tap');$('rCard').innerHTML=`<h3>${T('Find what\'s near me')}</h3><p>${T("Your location isn't available on this page. Tap the map where you are.")}</p>`}
 $('nearBtn').addEventListener('click',()=>{if(!navigator.geolocation){askTap();return}let done=false;const to=setTimeout(()=>{if(!done){done=true;askTap()}},6000);
  try{navigator.geolocation.getCurrentPosition(p=>{if(done)return;done=true;clearTimeout(to);nearFrom(p.coords.latitude,p.coords.longitude)},()=>{if(done)return;done=true;clearTimeout(to);askTap()},{timeout:5000})}catch(e){done=true;clearTimeout(to);askTap()}});
@@ -765,7 +798,7 @@ const LOOPS=[
  pts:[[31.7744,35.2223],[31.7850,35.2125],[31.7952,35.1962],[31.7858,35.1780],[31.7691,35.1271],[31.7685,35.1622],[31.7744,35.2223]],
  about:'Out through the market to the villages of 1948: Lifta, Deir Yassin and Sataf, with its terraces and springs, then Ein Kerem, before the long way back into the city.',
  hard:'The hardest loop: forest trails, steep terraces at Sataf and the biggest climbs on the route. Carry at least 2 litres of water.'}];
-let loop=0;
+let loop=-1;
 function loopSVG(L){const b=BASE[L.v],big=L.v==='all'?1.45:1.15;
 let h=`<polyline points="${LINE[L.v]}" fill="none" stroke="#fff" stroke-width="${3*big}" stroke-linejoin="round" stroke-linecap="round"/>`;
 h+=`<polyline points="${LOOPGEO[LOOPS.indexOf(L)].map(p=>XY(b,p[0],p[1]).map(n=>n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#E64F18" stroke-width="${5*big}" stroke-linejoin="round" stroke-linecap="round"/>`;
@@ -773,14 +806,11 @@ L.stops.forEach(n=>{const t=SIGNS[n-1],[x,y]=XY(b,t.lat,t.lon),r=13*big;h+=t.mem
 return h}
 const lT=i=>LANG==='en'?[LOOPS[i].name,LOOPS[i].start,LOOPS[i].lvl,LOOPS[i].time,LOOPS[i].about,LOOPS[i].hard]:LOOP_T[i][LANG];
 function drawLoops(){
-$('lsel').innerHTML=LOOPS.map((L,i)=>`<li><button data-l="${i}" aria-pressed="${i===loop}"><span>${esc(lT(i)[0])}</span><span class="km">${L.km} ${F().km}</span></button></li>`).join('');
-$('lsel').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{loop=+b.dataset.l;drawLoops()}));
-const L=LOOPS[loop];
-$('ldet').innerHTML=`<div class="frame"><img alt="" src="${BASE[L.v].src}"><svg viewBox="0 0 1280 822" role="img" aria-label="${esc(lT(loop)[0])}">${loopSVG(L)}</svg></div>
-<h3 style="font-size:32px">${esc(lT(loop)[0])}</h3>
-<p>${esc(F().loopLine(L.km,lT(loop)[1],lT(loop)[2],lT(loop)[3]))}</p>
-<p>${esc(lT(loop)[4])}</p><p>${esc(lT(loop)[5])}</p>
-<ul class="chips">${L.stops.map(n=>`<li><a href="#sign-${n}">${n}. ${esc(nmS(SIGNS[n-1]))}</a></li>`).join('')}</ul>`}
+const COLS=['blue','green','white','brown','blue','green','white','brown'];
+$('lsel').innerHTML=LOOPS.map((L,i)=>{const o=i===loop,X=lT(i);return `<li class="lb c-${COLS[i%COLS.length]}${o?' open':''}"><button data-l="${i}" aria-expanded="${o}"><span class="w lbh"><span class="ln">${esc(X[0])}</span><span class="km">${L.km} ${F().km}</span><span class="pm" aria-hidden="true"></span></span></button>
+<div class="lp"><div class="lpi">${o?`<div class="frame"><img alt="" src="${BASE[L.v].src}"><svg viewBox="0 0 1280 822" role="img" aria-label="${esc(X[0])}">${loopSVG(L)}</svg></div>
+<div class="w ltx"><p class="ll">${esc(F().loopLine(L.km,X[1],X[2],X[3]))}</p><p>${esc(X[4])}</p><p>${esc(X[5])}</p><ul class="chips">${L.stops.map(n=>`<li><a href="#sign-${n}">${n}. ${esc(nmS(SIGNS[n-1]))}</a></li>`).join('')}</ul></div>`:''}</div></div></li>`}).join('');
+$('lsel').querySelectorAll('button[data-l]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.l;loop=loop===i?-1:i;drawLoops();if(loop>=0)setTimeout(()=>{const li=b.closest('li');const r=li.getBoundingClientRect(),hh=document.querySelector('.top').offsetHeight;if(r.top<hh||r.top>innerHeight*.5)scrollTo({top:scrollY+r.top-hh,behavior:'smooth'})},60)}));}
 /* partners */
 const PARTNERS=[
 ['Owner and hosts',['Tech2Peace','Jerusalem International YMCA','East Jerusalem YMCA']],
