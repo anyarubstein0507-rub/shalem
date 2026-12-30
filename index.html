@@ -152,10 +152,6 @@ new MutationObserver(()=>document.querySelectorAll('.drawers:not(.obs)').forEach
 .hero .pic .frame,.media .frame{width:100vw;margin-left:calc(50% - 50vw)}
 .media .frame{grid-column:1/-1!important}
 .media .photo{grid-column:1/-1!important}
-.rt .cols{display:block!important;height:auto!important}
-.rt .a{container-type:normal!important}
-#rF{width:100vw!important;max-width:none!important;margin-left:calc(50% - 50vw)}
-.rt .b{margin-top:24px;max-width:720px}
 /* loops accordion */
 #loops{padding-bottom:0!important}
 .lacc{list-style:none;padding:0;margin:32px 0 0}
@@ -207,20 +203,29 @@ header.sh{position:relative}
 @media(max-width:860px){.sh h1,.sh .r{font-size:32px!important}.sh .w{padding-inline:56px!important}}
 </style>
 <style>
-/* loops: split screen */
-#loops{padding:0!important}
-.lsplit{display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - var(--hh,72px))}
+/* loops: split screen, one screen */
+@media(min-width:861px){.rt .cols{height:calc(100svh - var(--hh,72px) - 64px - 72px - var(--eh))!important}}
+#loops{padding:0 0 var(--eh)!important}
+.lsplit{display:grid;grid-template-columns:1fr 1fr;height:calc(100svh - var(--hh,72px) - var(--eh))}
 .lmap{position:relative;overflow:hidden;background:var(--blue)}
 .lmap svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.lside{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:48px 0 0}
-.lside h2{padding:0 48px;margin-bottom:24px}
+.lside{display:flex;flex-direction:column;min-height:0;overflow:auto;padding:32px 0 0;scrollbar-width:thin}
+.lside h2{padding:0 48px;margin-bottom:16px;font-size:32px!important}
 .lside .lacc{margin:0}
-.lside .lbh{padding:0 48px}
-.lside .ltx{padding:16px 48px 24px!important;gap:12px}
-.lside .ltx p{font-size:16px}
-.lside .chips a{min-height:28px;font-size:14px;padding:0 12px}
-.lside .lbh{min-height:72px}
-@media(max-width:860px){.lsplit{grid-template-columns:1fr;height:auto}.lmap{aspect-ratio:4/3}.lside{overflow:visible;padding-top:32px}.lside h2,.lside .lbh,.lside .ltx{padding-inline:16px!important}}
+.lside .lbh{padding:0 48px;min-height:60px!important}
+.lside .lb .ln{font-size:20px}
+.lside .ltx{padding:4px 48px 20px!important;gap:8px}
+.lside .ltx p{font-size:16px;line-height:1.2}
+.lside .chips{display:none}
+@media(max-width:860px){
+.lsplit{grid-template-columns:1fr;grid-template-rows:1fr 1fr;height:calc(100svh - var(--hh,72px) - var(--eh))}
+.lside{padding-top:16px}
+.lside h2{font-size:24px!important;margin-bottom:8px}
+.lside h2,.lside .lbh,.lside .ltx{padding-inline:16px!important}
+.lside .lbh{min-height:48px!important}
+.lside .lb .ln{font-size:16px}.lside .lb .km{font-size:14px}
+.lside .ltx p{font-size:14px}
+}
 /* logos one row, centred */
 .logos{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;align-items:center;gap:48px!important}
 .logos img{height:40px!important;max-width:120px!important}
