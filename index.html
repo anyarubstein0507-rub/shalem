@@ -116,6 +116,38 @@ html.app .run .stats div{background:#fff;border-radius:20px;padding:16px}
 html.app .run .stats b{font-weight:700}
 </style>
 <script>(()=>{const f=()=>document.documentElement.classList.toggle('app',location.hash==='#run');f();addEventListener('hashchange',f)})();</script>
+<style>
+.top{z-index:100!important}
+.stk{position:sticky!important}
+@keyframes slL{from{transform:translateX(-72px);opacity:0}to{transform:none;opacity:1}}
+@keyframes slR{from{transform:translateX(72px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fdI{from{opacity:0}to{opacity:1}}
+.drawers.pre .dr{opacity:0}
+.drawers.in .dr[data-c=bg]{animation:fdI .6s ease both}
+.drawers.in .dr[data-c=il]{animation:slL .8s cubic-bezier(.2,.7,.2,1) .15s both}
+.drawers.in .dr[data-c=pa]{animation:slR .8s cubic-bezier(.2,.7,.2,1) .15s both}
+.drawers.in .dr[data-c=tl]{animation:fdI .6s ease .45s both}
+[dir=rtl] .drawers.in .dr[data-c=il]{animation-name:slR}
+[dir=rtl] .drawers.in .dr[data-c=pa]{animation-name:slL}
+@media(prefers-reduced-motion:reduce){.stk{position:relative}.drawers.pre .dr{opacity:1}.drawers.in .dr{animation:none!important}}
+</style>
+<script>
+(()=>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 1. stacking sections */
+const ids=['home','about','why','voices','preview','route','loops','timeline','community','partners'];
+function stack(){if(RM)return;let z=1;ids.forEach(id=>{const s=document.getElementById(id);if(!s||s.hidden||s.offsetParent===null)return;s.classList.add('stk');s.style.zIndex=z++;s.style.top=Math.min(0,innerHeight-s.offsetHeight)+'px'})}
+addEventListener('load',stack);addEventListener('resize',stack);
+try{const ro=new ResizeObserver(()=>stack());addEventListener('DOMContentLoaded',()=>ids.forEach(id=>{const s=document.getElementById(id);s&&ro.observe(s)}))}catch(e){}
+/* 2. route draws itself */
+function heroP(){const l=document.getElementById('hmL'),m=document.getElementById('heroMap');if(!l||!m)return;if(RM){l.setAttribute('stroke-dashoffset','0');return}
+const r=m.getBoundingClientRect();let p=(innerHeight-r.top)/(r.height+innerHeight*.6);p=Math.max(0,Math.min(1,p));l.setAttribute('stroke-dashoffset',(1-p).toFixed(4))}
+window.SH_HERO=heroP;addEventListener('scroll',heroP,{passive:true});addEventListener('resize',heroP);addEventListener('load',heroP);
+/* 6. perspectives slide apart */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25}):null;
+new MutationObserver(()=>document.querySelectorAll('.drawers:not(.obs)').forEach(d=>{d.classList.add('obs');if(RM||!io)return;d.classList.add('pre');io.observe(d)})).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </head>
 <body>
 
@@ -538,7 +570,7 @@ return h}
 const pickView=i=>inB(BASE.city,SIGNS[i].lat,SIGNS[i].lon)?'city':'all';
 
 /* hero */
-$('heroMap').innerHTML=`<img alt="" src="base-all-v4.jpg"><svg viewBox="0 0 1280 822" role="img" aria-label="Map of the 61 km Shalem loop through Jerusalem">${mapSVG('all',-1,false)}</svg>`;
+$('heroMap').innerHTML=`<img alt="" src="base-all-v4.jpg"><svg viewBox="0 0 1280 822" role="img" aria-label="Map of the 61 km Shalem loop through Jerusalem"><defs><mask id="heroMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="822"><polyline id="hmL" points="${LINE.all}" fill="none" stroke="#fff" stroke-width="48" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask></defs><g mask="url(#heroMask)">${mapSVG('all',-1,false)}</g></svg>`;window.SH_HERO&&SH_HERO();
 
 /* route */
 const SECS=[
