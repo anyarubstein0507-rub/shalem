@@ -140,9 +140,8 @@ function stack(){if(RM)return;let z=1;ids.forEach(id=>{const s=document.getEleme
 addEventListener('load',stack);addEventListener('resize',stack);
 try{const ro=new ResizeObserver(()=>stack());addEventListener('DOMContentLoaded',()=>ids.forEach(id=>{const s=document.getElementById(id);s&&ro.observe(s)}))}catch(e){}
 /* 2. route draws itself */
-function heroP(){const l=document.getElementById('hmL'),m=document.getElementById('heroMap');if(!l||!m)return;if(RM){l.setAttribute('stroke-dashoffset','0');return}
-const r=m.getBoundingClientRect();let p=(innerHeight-r.top)/(r.height+innerHeight*.6);p=Math.max(0,Math.min(1,p));l.setAttribute('stroke-dashoffset',(1-p).toFixed(4))}
-window.SH_HERO=heroP;addEventListener('scroll',heroP,{passive:true});addEventListener('resize',heroP);addEventListener('load',heroP);
+function heroP(){const l=document.getElementById('hmL');if(!l)return;const sv=l.ownerSVGElement,vb=sv.viewBox.baseVal;if(sv.clientWidth)l.setAttribute('stroke-width',(vb.width/sv.clientWidth).toFixed(3))}
+window.SH_HERO=heroP;addEventListener('resize',heroP);addEventListener('load',heroP);
 /* 6. perspectives slide apart */
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25}):null;
 new MutationObserver(()=>document.querySelectorAll('.drawers:not(.obs)').forEach(d=>{d.classList.add('obs');if(RM||!io)return;d.classList.add('pre');io.observe(d)})).observe(document.documentElement,{childList:true,subtree:true});
@@ -183,6 +182,16 @@ new MutationObserver(()=>document.querySelectorAll('.drawers:not(.obs)').forEach
 .c-white .chips a{background:var(--blue)}
 @media(max-width:700px){.lbh{min-height:72px;gap:16px}.lb .ln{font-size:20px}.lb .km{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.lp{transition:none}}
+</style>
+<style>
+.hroute{width:100%;margin-top:16px}
+.hroute svg{display:block;width:100%;height:auto;overflow:visible}
+#hmL{stroke-dasharray:1 1;stroke-dashoffset:1;animation:hdraw 7s cubic-bezier(.45,0,.25,1) .4s forwards}
+@keyframes hdraw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#hmL{animation:none;stroke-dashoffset:0}}
+/* community rows full-bleed, no gaps */
+#community .tot{gap:0!important;width:100vw;margin-left:calc(50% - 50vw)}
+#community .q .qa,#community .q .qb{padding-inline:calc(max(0px,(100vw - 1368px)/2) + var(--m))!important}
 </style>
 </head>
 <body>
@@ -266,7 +275,6 @@ html[lang=ar] body{font-family:Ratzif,sans-serif}
 <div class="prose">
 <p>The same place can tell two different stories. A gate, a hill, a street corner, a year: for people on one side it means one thing, and for people on the other it means something else.</p>
 <p>Most of us grow up hearing only our own story. Shalem puts both on the same sign, side by side and with the same space. Not to decide who is right, but so that when you stand in a place, you know what it means to the person standing next to you.</p>
-<p style="font-size:32px;line-height:1.2">It's time we listened to each other.</p>
 </div>
 </div></section>
 
@@ -603,7 +611,8 @@ return h}
 const pickView=i=>inB(BASE.city,SIGNS[i].lat,SIGNS[i].lon)?'city':'all';
 
 /* hero */
-$('heroMap').innerHTML=`<img alt="" src="base-all-v4.jpg"><svg viewBox="0 0 1280 822" role="img" aria-label="Map of the 61 km Shalem loop through Jerusalem"><defs><mask id="heroMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="822"><polyline id="hmL" points="${LINE.all}" fill="none" stroke="#fff" stroke-width="48" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask></defs><g mask="url(#heroMask)">${mapSVG('all',-1,false)}</g></svg>`;window.SH_HERO&&SH_HERO();
+{const P=LINE.all.trim().split(/\s+/).map(q=>q.split(',').map(Number));const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),pd=8;
+$('heroMap').className='hroute';$('heroMap').innerHTML=`<svg viewBox="${x0-pd} ${y0-pd} ${x1-x0+2*pd} ${y1-y0+2*pd}" role="img" aria-label="The 61 km Shalem loop through Jerusalem"><polyline id="hmL" points="${LINE.all}" fill="none" stroke="#22150D" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/></svg>`;window.SH_HERO&&SH_HERO();}
 
 /* route */
 const SECS=[
@@ -763,7 +772,7 @@ const lo=Math.min(...ex),hi=Math.max(...ex),BH=el.offsetHeight,Y=v=>BH-8-(v-lo)/
 const exAt=e0=>{let bi=0,bd=1e9;pts.forEach((p,i)=>{const d=Math.abs(p[1]-e0);if(d<bd){bd=d;bi=i}});return pts[bi][2]};
 svg.setAttribute('width',ol.scrollWidth);svg.setAttribute('height',BH);svg.style.top=el.offsetTop+'px';
 const mu={en:' m',he:' מ׳',ar:' م'}[LANG];
-const PP=pts.map(p=>p[0].toFixed(1)+','+Y(p[2]).toFixed(1)).join(' ');svg.innerHTML=`<polyline points="${PP}" fill="none" stroke="#22150D" stroke-width="3" stroke-linejoin="round"/>`+SIGNS.map((t,i)=>{const q=ptAt(skm(t)),e=eleAt(D,q[0],q[1]),yy=Y(pts.reduce((b,p)=>Math.abs(p[0]-xs[i])<Math.abs(b[0]-xs[i])?p:b)[2]);return`<circle cx="${xs[i]}" cy="${yy.toFixed(1)}" r="4.5" fill="#22150D"/><text x="${xs[i]+(rtl?-10:10)}" y="${(yy-10).toFixed(1)}" text-anchor="${rtl?'end':'start'}" font-size="16" fill="#22150D">${Math.round(e)}${mu}</text>`}).join('')}
+const PP=pts.map(p=>p[0].toFixed(1)+','+Y(p[2]).toFixed(1)).join(' ');svg.innerHTML=`<polyline points="${PP}" fill="none" stroke="#22150D" stroke-width="1" stroke-linejoin="round"/>`+SIGNS.map((t,i)=>{const q=ptAt(skm(t)),e=eleAt(D,q[0],q[1]),yy=Y(pts.reduce((b,p)=>Math.abs(p[0]-xs[i])<Math.abs(b[0]-xs[i])?p:b)[2]);return`<circle cx="${xs[i]}" cy="${yy.toFixed(1)}" r="4.5" fill="#22150D"/><text x="${xs[i]+(rtl?-10:10)}" y="${(yy-10).toFixed(1)}" text-anchor="${rtl?'end':'start'}" font-size="16" fill="#22150D">${Math.round(e)}${mu}</text>`}).join('')}
 const hh=()=>document.querySelector('.top').offsetHeight;
 function sizeTL(){document.documentElement.style.setProperty('--hh',hh()+'px')}
 function tlQ(){const S=$('timeline'),P=$('tlPin');return Math.min(1,Math.max(0,(hh()-S.getBoundingClientRect().top)/Math.max(1,S.offsetHeight-P.offsetHeight)))}
