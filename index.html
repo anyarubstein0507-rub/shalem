@@ -193,6 +193,19 @@ new MutationObserver(()=>document.querySelectorAll('.drawers:not(.obs)').forEach
 #community .tot{gap:0!important;width:100vw;margin-left:calc(50% - 50vw)}
 #community .q .qa,#community .q .qb{padding-inline:calc(max(0px,(100vw - 1368px)/2) + var(--m))!important}
 </style>
+<style>
+/* sign header: arrows at the edges, middle; names same size */
+header.sh{position:relative}
+.sh .arrows{display:contents}
+.sh .arr{position:absolute!important;top:50%;transform:translateY(-50%);width:48px!important;height:48px!important;background:none!important;border:0;display:grid;place-items:center;z-index:2}
+.sh .arr:first-child{inset-inline-start:max(8px,calc((100vw - 1368px)/2 + var(--m)/2 - 24px))}
+.sh .arr:last-child{inset-inline-end:max(8px,calc((100vw - 1368px)/2 + var(--m)/2 - 24px))}
+.sh .arr svg{width:32px!important;height:32px!important;stroke:var(--white)!important;stroke-width:1.5!important;transform:none!important}
+[dir=rtl] .sh .arr svg{transform:scaleX(-1)!important}
+.sh .arr:hover svg{stroke:var(--orange)!important}
+.sh h1,.sh .r{font-size:48px!important;font-weight:700!important;line-height:1.2!important}
+@media(max-width:860px){.sh h1,.sh .r{font-size:32px!important}.sh .w{padding-inline:56px!important}}
+</style>
 </head>
 <body>
 
